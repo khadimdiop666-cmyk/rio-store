@@ -1,0 +1,1185 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administration - RIO STORE</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f3ef;
+    color: #222;
+}
+
+.rainbow {
+    height: 5px;
+    background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet, red);
+    background-size: 300% 100%;
+    animation: rainbow 5s linear infinite;
+}
+
+@keyframes rainbow {
+    to { background-position: 300% 50%; }
+}
+
+header {
+    background: #171717;
+    color: white;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    color: #d6ad60;
+    letter-spacing: 3px;
+}
+
+header a {
+    color: #171717;
+    background: #d6ad60;
+    padding: 11px 18px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    margin: 3px;
+}
+
+.container {
+    width: 94%;
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+h2 span {
+    color: #b88b3e;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.stat {
+    background: white;
+    padding: 22px;
+    border-radius: 9px;
+    border-left: 4px solid #d6ad60;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.stat p {
+    color: #777;
+    font-size: 13px;
+}
+
+.stat h3 {
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    margin-top: 20px;
+}
+
+.chart-description {
+    color: #777;
+    font-size: 13px;
+    margin-top: -10px;
+    margin-bottom: 15px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0 13px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.help {
+    display: block;
+    color: #777;
+    font-size: 12px;
+    margin-top: -8px;
+    margin-bottom: 12px;
+}
+
+button, .btn {
+    display: inline-block;
+    background: #171717;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+button:hover, .btn:hover {
+    background: #d6ad60;
+    color: #171717;
+}
+
+.gold {
+    background: #d6ad60;
+    color: #171717;
+    font-weight: bold;
+}
+
+.danger {
+    background: #c0392b;
+    color: white;
+}
+
+.success {
+    background: #218c54;
+    color: white;
+}
+
+.blue {
+    background: #2874a6;
+    color: white;
+}
+
+.gray {
+    background: #777;
+    color: white;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 13px;
+    vertical-align: top;
+}
+
+th {
+    background: #171717;
+    color: #d6ad60;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.product-image {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    background: #f5f3ef;
+    border-radius: 5px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #eee;
+    font-size: 11px;
+    margin: 2px;
+}
+
+.low-stock {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.message {
+    background: #eee;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.inline-form {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.inline-form select {
+    min-width: 140px;
+    margin: 0;
+}
+
+.details-product {
+    min-width: 230px;
+}
+
+.details-product summary {
+    cursor: pointer;
+    color: #a77b32;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.order-details {
+    min-width: 220px;
+    line-height: 1.7;
+}
+
+.order-item {
+    padding: 9px;
+    margin: 7px 0;
+    background: #f5f3ef;
+    border-radius: 5px;
+}
+
+.video-preview {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 10px 0;
+    border-radius: 8px;
+    background: #111;
+}
+
+/* AVIS CLIENTS */
+
+.review-stars {
+    color: #d6ad60;
+    font-size: 19px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.review-comment {
+    min-width: 220px;
+    max-width: 350px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.review-date {
+    color: #777;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.review-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status-published {
+    background: #d5f5e3;
+    color: #196f3d;
+}
+
+.status-pending {
+    background: #fcf3cf;
+    color: #9a7d0a;
+}
+
+.status-hidden {
+    background: #eaecee;
+    color: #566573;
+}
+
+.status-refused {
+    background: #fadbd8;
+    color: #922b21;
+}
+
+.review-actions {
+    min-width: 190px;
+}
+
+.review-actions form {
+    margin-bottom: 7px;
+}
+
+.review-actions button {
+    width: 100%;
+}
+
+.review-delete {
+    border-top: 1px solid #eee;
+    padding-top: 8px;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #171717;
+    color: white;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: #d6ad60;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 800px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 14px;
+    }
+
+    .stat h3 {
+        font-size: 19px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .chart-container {
+        height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="rainbow"></div>
+
+<header>
+    <div>
+        <h1>RIO STORE</h1>
+        <p>ESPACE ADMINISTRATEUR</p>
+    </div>
+
+    <div>
+        <a href="/">VOIR LA BOUTIQUE</a>
+        <a href="/deconnexion">DÉCONNEXION</a>
+    </div>
+</header>
+
+<main class="container">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category, message in messages %}
+<div class="message">{{ message }}</div>
+{% endfor %}
+{% endwith %}
+
+<h2>TABLEAU DE <span>BORD</span></h2>
+
+<div class="stats">
+
+    <div class="stat">
+        <p>COMMANDES TOTALES</p>
+        <h3>{{ total_commandes }}</h3>
+    </div>
+
+    <div class="stat">
+        <p>EN ATTENTE</p>
+        <h3>{{ commandes_attente }}</h3>
+    </div>
+
+    <div class="stat">
+        <p>COMMANDES CONFIRMÉES</p>
+        <h3>{{ commandes_confirmees }}</h3>
+    </div>
+
+    <div class="stat">
+        <p>COMMANDES ANNULÉES</p>
+        <h3>{{ commandes_annulees }}</h3>
+    </div>
+
+    <div class="stat">
+        <p>CHIFFRE D'AFFAIRES</p>
+        <h3>{{ "%.0f"|format(chiffre_affaires) }} F</h3>
+    </div>
+
+    <div class="stat">
+        <p>PRODUITS</p>
+        <h3>{{ produits|length }}</h3>
+    </div>
+
+    <div class="stat">
+        <p>CLIENTS</p>
+        <h3>{{ clients|length }}</h3>
+    </div>
+
+    <div class="stat">
+        <p>STOCKS FAIBLES</p>
+        <h3>{{ stock_faible|length }}</h3>
+    </div>
+
+</div>
+
+<!-- GRAPHIQUE DU CHIFFRE D'AFFAIRES -->
+
+<div class="card">
+    <h2>ÉVOLUTION DU <span>CHIFFRE D'AFFAIRES</span></h2>
+
+    <p class="chart-description">
+        Suivi du chiffre d'affaires des 7 derniers jours, en FCFA.
+    </p>
+
+    <div class="chart-container">
+        <canvas id="graphiqueChiffreAffaires"></canvas>
+    </div>
+</div>
+
+<!-- AJOUTER PRODUIT -->
+
+<div class="card">
+    <h2>AJOUTER UN <span>PRODUIT</span></h2>
+
+    <form action="/ajouter-produit" method="POST"
+          enctype="multipart/form-data">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Nom du produit</label>
+                <input type="text" name="nom" required>
+            </div>
+
+            <div>
+                <label>Catégorie</label>
+                <select name="categorie" required>
+                    <option value="Hommes">Hommes</option>
+                    <option value="Femmes">Femmes</option>
+                    <option value="Chaussures">Chaussures</option>
+                    <option value="Accessoires">Accessoires</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Prix en FCFA</label>
+                <input type="number" name="prix" min="0" required>
+            </div>
+
+            <div>
+                <label>Quantité en stock</label>
+                <input type="number" name="quantite" min="0" required>
+            </div>
+
+            <div>
+                <label>Promotion (%)</label>
+                <input type="number" name="promotion"
+                       min="0" max="100" value="0">
+            </div>
+
+            <div>
+                <label>Photos (maximum 3)</label>
+                <input type="file" name="images"
+                       accept="image/*" multiple>
+                <small class="help">
+                    Tu peux sélectionner jusqu'à 3 photos pour ce produit.
+                </small>
+            </div>
+
+            <div>
+                <label>Vidéo du produit (1 maximum)</label>
+                <input type="file" name="video"
+                       accept="video/mp4,video/webm,video/ogg">
+                <small class="help">
+                    Formats acceptés : MP4, WebM ou OGG. Une seule vidéo par produit.
+                </small>
+            </div>
+
+            <div>
+                <label>Début promotion</label>
+                <input type="date" name="date_debut">
+            </div>
+
+            <div>
+                <label>Fin promotion</label>
+                <input type="date" name="date_fin">
+            </div>
+
+            <div>
+                <label>Tailles ou pointures disponibles</label>
+                <input type="text" name="tailles"
+                       placeholder="Exemple : S, M, L, XL, XXL">
+                <small class="help">
+                    Sépare les tailles par des virgules.
+                    Pour les chaussures : 38, 39, 40, 41...
+                </small>
+            </div>
+
+            <div>
+                <label>Couleurs disponibles</label>
+                <input type="text" name="couleurs"
+                       placeholder="Exemple : Noir, Blanc, Rouge">
+                <small class="help">
+                    Sépare les couleurs par des virgules.
+                </small>
+            </div>
+
+        </div>
+
+        <label>Description du produit</label>
+        <textarea name="description"
+                  placeholder="Décris le produit : matière, qualité, détails, style..."></textarea>
+
+        <button class="gold" type="submit">
+            + AJOUTER LE PRODUIT
+        </button>
+    </form>
+</div>
+
+<!-- GESTION DES PRODUITS -->
+
+<div class="card">
+    <h2>GESTION DES <span>PRODUITS</span></h2>
+
+    <div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Photo</th>
+                <th>Produit</th>
+                <th>Catégorie</th>
+                <th>Prix</th>
+                <th>Stock</th>
+                <th>Ventes</th>
+                <th>Modifier</th>
+                <th>Supprimer</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for p in produits %}
+            <tr>
+                <td>
+                    {% if p.image %}
+                    <img class="product-image"
+                         src="{{ url_for('static', filename='images/' ~ p.image) }}"
+                         alt="{{ p.nom }}">
+                    {% endif %}
+                </td>
+
+                <td>{{ p.nom }}</td>
+                <td>{{ p.categorie }}</td>
+                <td>{{ "%.0f"|format(p.prix) }} F</td>
+
+                <td>
+                    {% if p.quantite <= 5 %}
+                    <span class="low-stock">{{ p.quantite }}</span>
+                    {% else %}
+                    {{ p.quantite }}
+                    {% endif %}
+                </td>
+
+                <td>{{ p.ventes }}</td>
+
+                <td>
+                    <details class="details-product">
+                        <summary class="btn">Modifier</summary>
+
+                        <form action="/modifier-produit/{{ p.id }}"
+                              method="POST"
+                              enctype="multipart/form-data">
+
+                            <label>Nom</label>
+                            <input name="nom"
+                                   value="{{ p.nom }}"
+                                   required>
+
+                            <label>Catégorie</label>
+                            <select name="categorie">
+                                <option value="Hommes"
+                                    {% if p.categorie == 'Hommes' %}selected{% endif %}>
+                                    Hommes
+                                </option>
+                                <option value="Femmes"
+                                    {% if p.categorie == 'Femmes' %}selected{% endif %}>
+                                    Femmes
+                                </option>
+                                <option value="Chaussures"
+                                    {% if p.categorie == 'Chaussures' %}selected{% endif %}>
+                                    Chaussures
+                                </option>
+                                <option value="Accessoires"
+                                    {% if p.categorie == 'Accessoires' %}selected{% endif %}>
+                                    Accessoires
+                                </option>
+                            </select>
+
+                            <label>Prix</label>
+                            <input type="number" name="prix"
+                                   value="{{ p.prix }}" min="0" required>
+
+                            <label>Stock</label>
+                            <input type="number" name="quantite"
+                                   value="{{ p.quantite }}" min="0" required>
+
+                            <label>Promotion (%)</label>
+                            <input type="number" name="promotion"
+                                   value="{{ p.promotion }}"
+                                   min="0" max="100">
+
+                            <label>Début promotion</label>
+                            <input type="date" name="date_debut"
+                                   value="{{ p.date_debut or '' }}">
+
+                            <label>Fin promotion</label>
+                            <input type="date" name="date_fin"
+                                   value="{{ p.date_fin or '' }}">
+
+                            <label>Tailles ou pointures</label>
+                            <input type="text" name="tailles"
+                                   value="{{ p.tailles|default('[]')|replace('[','')|replace(']','')|replace('"','') }}"
+                                   placeholder="S, M, L, XL, XXL">
+
+                            <label>Couleurs disponibles</label>
+                            <input type="text" name="couleurs"
+                                   value="{{ p.couleurs|default('[]')|replace('[','')|replace(']','')|replace('"','') }}"
+                                   placeholder="Noir, Blanc, Rouge">
+
+                            <label>Description</label>
+                            <textarea name="description"
+                                      placeholder="Description du produit">{{ p.description|default('') }}</textarea>
+
+                            <label>Ajouter des photos</label>
+                            <input type="file" name="images"
+                                   accept="image/*" multiple>
+                            <small class="help">
+                                Les nouvelles photos seront ajoutées aux anciennes,
+                                dans la limite de 3 photos au total.
+                            </small>
+
+                            <label>Remplacer la vidéo du produit</label>
+                            <input type="file" name="video"
+                                   accept="video/mp4,video/webm,video/ogg">
+                            <small class="help">
+                                Laisse ce champ vide pour conserver la vidéo actuelle.
+                            </small>
+
+                            {% if p.video %}
+                            <p><strong>Vidéo actuelle :</strong></p>
+                            <video class="video-preview" controls preload="metadata">
+                                <source src="{{ url_for('static', filename='videos/' ~ p.video) }}">
+                                Ton navigateur ne peut pas lire cette vidéo.
+                            </video>
+                            {% endif %}
+
+                            <label>Visibilité</label>
+                            <select name="actif">
+                                <option value="1"
+                                    {% if p.actif %}selected{% endif %}>
+                                    Visible
+                                </option>
+                                <option value="0"
+                                    {% if not p.actif %}selected{% endif %}>
+                                    Masqué
+                                </option>
+                            </select>
+
+                            <button class="gold" type="submit">
+                                ENREGISTRER
+                            </button>
+                        </form>
+                    </details>
+                </td>
+
+                <td>
+                    <form action="/supprimer-produit/{{ p.id }}"
+                          method="POST"
+                          onsubmit="return confirm('Supprimer ce produit ?')">
+                        <button class="danger" type="submit">
+                            Supprimer
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">Aucun produit pour le moment.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+
+<!-- GESTION DES COMMANDES -->
+
+<div class="card">
+    <h2>GESTION DES <span>COMMANDES</span></h2>
+
+    <div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Client</th>
+                <th>Téléphone</th>
+                <th>Adresse</th>
+                <th>Produits</th>
+                <th>Total</th>
+                <th>Date</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for c in commandes %}
+            <tr>
+                <td>#{{ c.id }}</td>
+                <td>{{ c.nom_client }}</td>
+                <td>{{ c.telephone }}</td>
+                <td>{{ c.adresse }}</td>
+
+                <td>
+                    <details class="order-details">
+                        <summary>Voir détails</summary>
+
+                        {% for article in c.produits|json_list %}
+                        <div class="order-item">
+                            <strong>{{ article.nom }}</strong><br>
+
+                            Quantité : {{ article.quantite }}<br>
+
+                            Prix : {{ "%.0f"|format(article.prix or 0) }} F<br>
+
+                            {% if article.taille %}
+                                Taille / pointure :
+                                <strong>{{ article.taille }}</strong><br>
+                            {% endif %}
+
+                            {% if article.couleur %}
+                                Couleur :
+                                <strong>{{ article.couleur }}</strong><br>
+                            {% endif %}
+
+                            Sous-total :
+                            {{ "%.0f"|format(article.sous_total or 0) }} F
+                        </div>
+                        {% else %}
+                            <p>Aucun détail disponible.</p>
+                        {% endfor %}
+                    </details>
+                </td>
+
+                <td>{{ "%.0f"|format(c.total) }} F</td>
+                <td>{{ c.date_commande }}</td>
+
+                <td>
+                    <form class="inline-form"
+                          action="/modifier-statut-commande/{{ c.id }}"
+                          method="POST">
+
+                        <select name="statut">
+                            {% for s in [
+                                'En attente',
+                                'Confirmée',
+                                'En préparation',
+                                'Livrée',
+                                'Annulée'
+                            ] %}
+                            <option value="{{ s }}"
+                                {% if c.statut == s %}selected{% endif %}>
+                                {{ s }}
+                            </option>
+                            {% endfor %}
+                        </select>
+
+                        <button type="submit">OK</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">Aucune commande reçue.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+
+<!-- GESTION DES CLIENTS -->
+
+<div class="card">
+    <h2>GESTION DES <span>CLIENTS</span></h2>
+
+    <div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Client</th>
+                <th>Téléphone</th>
+                <th>Adresse</th>
+                <th>Commandes</th>
+                <th>Total achats</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for client in clients %}
+            <tr>
+                <td>{{ client.nom_client }}</td>
+                <td>{{ client.telephone }}</td>
+                <td>{{ client.adresse }}</td>
+                <td>{{ client.nombre_commandes }}</td>
+                <td>
+                    {{ "%.0f"|format(client.total_achats or 0) }} F
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">Aucun client.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+
+<!-- ALERTES DE STOCK -->
+
+<div class="card">
+    <h2>ALERTES DE <span>STOCK</span></h2>
+
+    {% for p in stock_faible %}
+        <div class="message">
+            ⚠️ {{ p.nom }} :
+            <strong class="low-stock">
+                {{ p.quantite }} article(s) restant(s)
+            </strong>
+        </div>
+    {% else %}
+        <p>Aucune alerte de stock.</p>
+    {% endfor %}
+
+    <a class="btn gold" href="/stocks">
+        VOIR TOUS LES STOCKS
+    </a>
+</div>
+
+<!-- GESTION DES AVIS CLIENTS -->
+
+<div class="card">
+    <h2>GESTION DES <span>AVIS CLIENTS</span></h2>
+
+    <p class="chart-description">
+        Publie les avis que tu souhaites afficher dans la boutique.
+        Tu peux aussi masquer ou supprimer un avis.
+    </p>
+
+    <div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Client</th>
+                <th>Produit</th>
+                <th>Note</th>
+                <th>Commentaire</th>
+                <th>Date</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for a in avis %}
+            <tr>
+                <td>
+                    <strong>{{ a.nom_client }}</strong>
+                </td>
+
+                <td>
+                    {{ a.nom_produit or "Avis général" }}
+                </td>
+
+                <td>
+                    <div class="review-stars"
+                         title="{{ a.note }} étoiles sur 5">
+                        {% for etoile in range(1, 6) %}
+                            {% if etoile <= (a.note or 0) %}
+                                ★
+                            {% else %}
+                                ☆
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <small>{{ a.note or 0 }}/5</small>
+                </td>
+
+                <td>
+                    <div class="review-comment">
+                        {{ a.commentaire }}
+                    </div>
+                </td>
+
+                <td>
+                    <div class="review-date">
+                        {{ a.date_avis or "Date non disponible" }}
+                    </div>
+                </td>
+
+                <td>
+                    {% set statut_avis = (a.statut or "En attente")|lower %}
+
+                    {% if statut_avis in ["publie", "publié", "publiee", "publiée", "approved"] %}
+                        <span class="review-status status-published">
+                            PUBLIÉ
+                        </span>
+                    {% elif statut_avis in ["masque", "masqué", "masquee", "masquée", "hidden"] %}
+                        <span class="review-status status-hidden">
+                            MASQUÉ
+                        </span>
+                    {% elif statut_avis in ["refuse", "refusé", "refusée", "rejected"] %}
+                        <span class="review-status status-refused">
+                            REFUSÉ
+                        </span>
+                    {% else %}
+                        <span class="review-status status-pending">
+                            EN ATTENTE
+                        </span>
+                    {% endif %}
+                </td>
+
+                <td class="review-actions">
+
+                    <!-- PUBLIER -->
+
+                    <form action="/modifier-avis/{{ a.id }}"
+                          method="POST">
+                        <input type="hidden"
+                               name="statut"
+                               value="Publie">
+
+                        <button class="success" type="submit">
+                            ★ PUBLIER
+                        </button>
+                    </form>
+
+                    <!-- MASQUER -->
+
+                    <form action="/modifier-avis/{{ a.id }}"
+                          method="POST">
+                        <input type="hidden"
+                               name="statut"
+                               value="Masque">
+
+                        <button class="gray" type="submit">
+                            MASQUER
+                        </button>
+                    </form>
+
+                    <!-- REMETTRE EN ATTENTE -->
+
+                    <form action="/modifier-avis/{{ a.id }}"
+                          method="POST">
+                        <input type="hidden"
+                               name="statut"
+                               value="En attente">
+
+                        <button class="blue" type="submit">
+                            EN ATTENTE
+                        </button>
+                    </form>
+
+                    <!-- SUPPRIMER DEFINITIVEMENT -->
+
+                    <form class="review-delete"
+                          action="/supprimer-avis/{{ a.id }}"
+                          method="POST"
+                          onsubmit="return confirm('Attention : supprimer définitivement cet avis ? Cette action est irréversible.')">
+
+                        <button class="danger" type="submit">
+                            SUPPRIMER
+                        </button>
+                    </form>
+
+                </td>
+            </tr>
+
+        {% else %}
+            <tr>
+                <td colspan="7" class="empty-message">
+                    Aucun avis client pour le moment.
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+
+</main>
+
+<footer>
+    <strong>RIO STORE</strong>
+    <p>Administration de la boutique</p>
+    <p>© 2026 - Tous droits réservés</p>
+</footer>
+
+<div class="rainbow"></div>
+
+<!-- SCRIPT DU GRAPHIQUE -->
+
+<script>
+const labelsChiffreAffaires = {{ graphique_labels | tojson }};
+const valeursChiffreAffaires = {{ graphique_ventes | tojson }};
+
+const contexteGraphique = document
+    .getElementById("graphiqueChiffreAffaires")
+    .getContext("2d");
+
+new Chart(contexteGraphique, {
+    type: "line",
+
+    data: {
+        labels: labelsChiffreAffaires,
+
+        datasets: [{
+            label: "Chiffre d'affaires",
+            data: valeursChiffreAffaires,
+            borderColor: "#d6ad60",
+            backgroundColor: "rgba(214, 173, 96, 0.15)",
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4,
+            pointRadius: 5,
+            pointHoverRadius: 8,
+            pointBackgroundColor: "#171717",
+            pointBorderColor: "#d6ad60",
+            pointBorderWidth: 2
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        interaction: {
+            intersect: false,
+            mode: "index"
+        },
+
+        plugins: {
+            legend: {
+                display: true,
+                position: "top"
+            },
+
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return " Chiffre d'affaires : " +
+                            new Intl.NumberFormat("fr-FR").format(
+                                context.parsed.y || 0
+                            ) + " FCFA";
+                    }
+                }
+            }
+        },
+
+        scales: {
+            y: {
+                beginAtZero: true,
+
+                ticks: {
+                    callback: function(value) {
+                        return new Intl.NumberFormat("fr-FR")
+                            .format(value) + " F";
+                    }
+                },
+
+                title: {
+                    display: true,
+                    text: "Montant en FCFA"
+                }
+            },
+
+            x: {
+                title: {
+                    display: true,
+                    text: "Jours"
+                }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

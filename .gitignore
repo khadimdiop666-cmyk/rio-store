@@ -1,0 +1,31 @@
+# Environnements virtuels
+venv/
+.venv/
+env/
+ENV/
+
+# Fichiers compilés Python et cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Variables d'environnement et secrets (clés API, mots de passe, etc.)
+.env
+.env.local
+.env.*.local
+
+# Base de données locale (si tu utilises SQLite en local)
+*.db
+*.sqlite3
+
+# Fichiers de logs
+*.log
+
+# Dossiers des éditeurs de code (VS Code, PyCharm)
+.vscode/
+.idea/
+
+# Fichiers système Windows
+Thumbs.db
+Desktop.ini

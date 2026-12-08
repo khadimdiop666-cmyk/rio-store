@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+
+    <title>Suivi de commande - RIO STORE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f8f6f2;
+            color: #171717;
+        }
+
+        .rainbow {
+            height: 7px;
+            background: linear-gradient(
+                90deg,
+                red, orange, yellow, lime, cyan, blue, violet, red
+            );
+            background-size: 300% 100%;
+            animation: rainbow 5s linear infinite;
+        }
+
+        @keyframes rainbow {
+            from { background-position: 0% 50%; }
+            to { background-position: 300% 50%; }
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #d6ad60;
+            letter-spacing: 4px;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #ddd;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        main {
+            width: 92%;
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px #00000012;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 24px;
+        }
+
+        .introduction {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #d6ad60;
+            box-shadow: 0 0 0 3px #d6ad6025;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #171717;
+            color: #d6ad60;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        .commande {
+            margin-top: 28px;
+            padding: 22px;
+            background: #f8f6f2;
+            border-left: 4px solid #d6ad60;
+            border-radius: 8px;
+        }
+
+        .commande h3 {
+            margin-bottom: 18px;
+            color: #8a672d;
+            font-size: 21px;
+        }
+
+        .commande p {
+            margin: 12px 0;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .statut {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #eee;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .produits {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .produits h4 {
+            margin-bottom: 12px;
+        }
+
+        .article {
+            background: white;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .article p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .total {
+            margin-top: 18px;
+            padding: 15px;
+            background: #171717;
+            color: #d6ad60;
+            border-radius: 8px;
+            font-size: 19px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .message {
+            margin-top: 15px;
+            padding: 12px;
+            background: #fff0f0;
+            color: #a00000;
+            border-radius: 8px;
+            line-height: 1.5;
+        }
+
+        .message.success {
+            background: #effaf0;
+            color: #176b2c;
+        }
+
+        .retour {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            color: #8a672d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 500px) {
+            main {
+                margin: 22px auto;
+                padding: 18px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="rainbow"></div>
+
+    <header>
+        <h1>RIO STORE</h1>
+        <p>L'ÉLÉGANCE À VOTRE PORTÉE</p>
+    </header>
+
+    <main>
+
+        <h2>Suivre ma commande</h2>
+
+        <p class="introduction">
+            Consultez l'évolution de votre commande.
+            Entrez votre numéro de commande et le téléphone utilisé lors de l'achat.
+        </p>
+
+        <form method="POST" action="{{ url_for('suivi_commande') }}">
+
+            <label for="numero">Numéro de commande</label>
+
+            <input
+                type="number"
+                id="numero"
+                name="numero"
+                min="1"
+                placeholder="Exemple : 12"
+                value="{{ numero_saisi or '' }}"
+                required
+            >
+
+            <label for="telephone">Numéro de téléphone</label>
+
+            <input
+                type="tel"
+                id="telephone"
+                name="telephone"
+                placeholder="Exemple : 77 123 45 67"
+                value="{{ telephone_saisi or '' }}"
+                required
+            >
+
+            <button type="submit">
+                RECHERCHER MA COMMANDE
+            </button>
+
+        </form>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {% if category == 'success' %}success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        {% if commande %}
+
+        <div class="commande">
+
+            <h3>Commande #{{ commande.id }}</h3>
+
+            <p>
+                <strong>Client :</strong>
+                {{ commande.nom_client }}
+            </p>
+
+            <p>
+                <strong>Téléphone :</strong>
+                {{ commande.telephone }}
+            </p>
+
+            <p>
+                <strong>Adresse :</strong>
+                {{ commande.adresse }}
+            </p>
+
+            <p>
+                <strong>Date :</strong>
+                {{ commande.date_commande }}
+            </p>
+
+            <p>
+                <strong>Statut :</strong>
+                <span class="statut">
+                    {{ commande.statut }}
+                </span>
+            </p>
+
+            {% if commande.moyen_paiement is defined %}
+            <p>
+                <strong>Moyen de paiement :</strong>
+                {{ commande.moyen_paiement or 'Non renseigné' }}
+            </p>
+            {% endif %}
+
+            {% if commande.statut_paiement is defined %}
+            <p>
+                <strong>Paiement :</strong>
+                {{ commande.statut_paiement or 'Non renseigné' }}
+            </p>
+            {% endif %}
+
+            {% if commande.reference_paiement is defined and commande.reference_paiement %}
+            <p>
+                <strong>Référence de paiement :</strong>
+                {{ commande.reference_paiement }}
+            </p>
+            {% endif %}
+
+            <div class="produits">
+
+                <h4>Articles commandés</h4>
+
+                {% if articles_commande %}
+
+                    {% for article in articles_commande %}
+
+                    <div class="article">
+
+                        <p>
+                            <strong>{{ article.nom }}</strong>
+                        </p>
+
+                        <p>
+                            Quantité :
+                            {{ article.quantite }}
+                        </p>
+
+                        <p>
+                            Prix unitaire :
+                            {{ "{:,.0f}".format(article.prix|float) }} FCFA
+                        </p>
+
+                        {% if article.taille %}
+                        <p>
+                            Taille : {{ article.taille }}
+                        </p>
+                        {% endif %}
+
+                        {% if article.couleur %}
+                        <p>
+                            Couleur : {{ article.couleur }}
+                        </p>
+                        {% endif %}
+
+                        <p>
+                            Sous-total :
+                            {{ "{:,.0f}".format(article.sous_total|float) }} FCFA
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>Les détails des articles ne sont pas disponibles.</p>
+
+                {% endif %}
+
+            </div>
+
+            <div class="total">
+                TOTAL :
+                {{ "{:,.0f}".format(commande.total|float) }} FCFA
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <a class="retour" href="{{ url_for('accueil') }}">
+            ← Retour à la boutique
+        </a>
+
+    </main>
+
+</body>
+</html>

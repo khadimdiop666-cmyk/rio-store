@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des stocks - RIO STORE</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f6f2;
+            color: #171717;
+        }
+
+        .rainbow {
+            height: 7px;
+            background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, violet, red);
+            background-size: 300% 100%;
+            animation: rainbow 5s linear infinite;
+        }
+
+        @keyframes rainbow {
+            from { background-position: 0 50%; }
+            to { background-position: 300% 50%; }
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        header h1 { color: #d6ad60; letter-spacing: 3px; }
+
+        main {
+            width: 94%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        h2 { margin-bottom: 20px; }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 5px 20px #00000010;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th { background: #171717; color: #d6ad60; }
+
+        .faible { color: #c47a00; font-weight: bold; }
+        .vide { color: #c62828; font-weight: bold; }
+
+        .retour {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 18px;
+            background: #171717;
+            color: #d6ad60;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .vide-message {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="rainbow"></div>
+
+    <header>
+        <h1>RIO STORE</h1>
+        <p>GESTION DES STOCKS</p>
+    </header>
+
+    <main>
+        <h2>Alertes de stock</h2>
+
+        {% if produits %}
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Catégorie</th>
+                        <th>Prix</th>
+                        <th>Quantité restante</th>
+                        <th>État</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in produits %}
+                    <tr>
+                        <td>{{ p.nom }}</td>
+                        <td>{{ p.categorie }}</td>
+                        <td>{{ "{:,.0f}".format(p.prix) }} FCFA</td>
+                        <td>{{ p.quantite }}</td>
+                        <td>
+                            {% if p.quantite <= 0 %}
+                                <span class="vide">ÉPUISÉ</span>
+                            {% else %}
+                                <span class="faible">STOCK FAIBLE</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="vide-message">
+            <h3>Tout va bien !</h3>
+            <p>Aucun produit en stock faible pour le moment.</p>
+        </div>
+        {% endif %}
+
+        <a class="retour" href="{{ url_for('administration') }}">
+            ← Retour à l'administration
+        </a>
+    </main>
+</body>
+</html>

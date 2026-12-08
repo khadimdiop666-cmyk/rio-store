@@ -1,0 +1,530 @@
+
+/* =====================================
+   RIO STORE — DESIGN LUXE & RAINBOW
+   VERSION POLICE MOYENNE AMELIOREE
+===================================== */
+
+:root {
+    --noir: #111111;
+    --noir-clair: #1d1d1d;
+    --or: #d6ad60;
+    --or-clair: #f4d28c;
+    --fond: #f8f6f2;
+    --blanc: #ffffff;
+    --texte: #222222;
+    --ombre: 0 12px 35px rgba(0,0,0,0.12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ANIMATION ARC-EN-CIEL */
+
+.rainbow-bar,
+.rainbow {
+    height: 7px;
+    width: 100%;
+    background: linear-gradient(
+        90deg,
+        red,
+        orange,
+        yellow,
+        lime,
+        cyan,
+        blue,
+        violet,
+        red
+    );
+    background-size: 300% 100%;
+    animation: rainbowMove 5s linear infinite;
+}
+
+@keyframes rainbowMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+
+/* HEADER */
+
+header {
+    background: var(--noir);
+    color: var(--blanc);
+    padding: 18px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(214,173,96,0.4);
+}
+
+header h1,
+.logo {
+    color: var(--or);
+    letter-spacing: 4px;
+    font-weight: 900;
+    font-size: 30px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--or);
+}
+
+/* BOUTONS */
+
+button,
+.btn,
+.bouton {
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-size: 16px;
+}
+
+button:hover,
+.btn:hover,
+.bouton:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+/* SECTION ACCUEIL */
+
+.hero {
+    min-height: 420px;
+    padding: 90px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.82)),
+        var(--noir);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    color: var(--or);
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+    animation: apparition 1s ease;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.hero button,
+.hero .btn {
+    margin-top: 25px;
+    padding: 15px 30px;
+    border: 1px solid var(--or);
+    background: var(--or);
+    color: var(--noir);
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* ANIMATION APPARITION */
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TITRES */
+
+section {
+    padding: 55px 5%;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 30px;
+    line-height: 1.3;
+    color: var(--noir);
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    background: var(--or);
+    margin: 12px auto 0;
+}
+
+/* CATEGORIES */
+
+.categories,
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.category-card {
+    padding: 30px 15px;
+    text-align: center;
+    background: var(--noir);
+    color: white;
+    border-radius: 12px;
+    border: 1px solid var(--or);
+    transition: 0.3s;
+    font-size: 17px;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(214,173,96,0.25);
+}
+
+/* PRODUITS */
+
+.products,
+.produits,
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px;
+}
+
+.product-card,
+.produit-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--ombre);
+    transition: 0.35s;
+    border: 1px solid #eee;
+}
+
+.product-card:hover,
+.produit-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--or);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.16);
+}
+
+.product-card img,
+.produit-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #f5f3ef;
+    padding: 12px;
+}
+
+.product-info,
+.produit-info {
+    padding: 18px;
+}
+
+.product-card h3,
+.produit-card h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.product-card p,
+.produit-card p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.prix {
+    color: #9a722f;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+/* BOUTONS PRODUITS */
+
+.product-card button,
+.produit-card button {
+    width: 100%;
+    padding: 12px;
+    background: var(--noir);
+    color: var(--or);
+    border: 1px solid var(--or);
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.product-card button:hover,
+.produit-card button:hover {
+    background: var(--or);
+    color: var(--noir);
+}
+
+/* FORMULAIRES */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 15px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 16px;
+    outline: none;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--or);
+    box-shadow: 0 0 0 3px rgba(214,173,96,0.15);
+}
+
+/* PANIER ET FAVORIS */
+
+.panier,
+.favoris,
+.cart-container {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--ombre);
+    font-size: 16px;
+}
+
+/* AVIS CLIENTS */
+
+.avis,
+.review-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border-left: 4px solid var(--or);
+    box-shadow: var(--ombre);
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+/* ADMINISTRATION */
+
+.admin-container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 30px auto;
+    font-size: 16px;
+}
+
+.admin-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--ombre);
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+/* TABLEAUX */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 15px;
+}
+
+th {
+    background: var(--noir);
+    color: var(--or);
+    padding: 14px;
+    font-size: 16px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover td {
+    background: #faf7f0;
+}
+
+/* PROMOTIONS */
+
+.promotion,
+.promo {
+    background: var(--noir);
+    color: var(--or);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 17px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--noir);
+    color: white;
+    padding: 35px 15px;
+    text-align: center;
+    border-top: 4px solid var(--or);
+    font-size: 16px;
+}
+
+footer a {
+    color: var(--or);
+    text-decoration: none;
+}
+
+/* WHATSAPP */
+
+.whatsapp,
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999;
+    background: #25d366;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 5px 20px #0003;
+    font-size: 16px;
+}
+
+/* RESPONSIVE TELEPHONE */
+
+@media (max-width: 650px) {
+    header {
+        padding: 15px;
+    }
+
+    header h1,
+    .logo {
+        font-size: 25px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: 350px;
+        padding: 55px 15px;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 9vw, 45px);
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    section {
+        padding: 35px 15px;
+    }
+
+    .products,
+    .produits,
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-card img,
+    .produit-card img {
+        height: 150px;
+    }
+
+    .product-info,
+    .produit-info {
+        padding: 12px;
+    }
+
+    .product-card h3,
+    .produit-card h3 {
+        font-size: 16px;
+    }
+
+    .product-card p,
+    .produit-card p {
+        font-size: 14px;
+    }
+
+    .prix {
+        font-size: 19px;
+    }
+
+    .product-card button,
+    .produit-card button {
+        font-size: 14px;
+        padding: 10px 7px;
+    }
+
+    section h2 {
+        font-size: 25px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+    .whatsapp,
+    .whatsapp-float {
+        font-size: 14px;
+        padding: 12px 15px;
+    }
+}

@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+    <title>RIO STORE - Mode & Élégance</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat',sans-serif; background: #f8f6f2; color: #171717; }
+        a { text-decoration: none; color: inherit; }
+        button { cursor: pointer; font-family: inherit; }
+
+        .rainbow-bar {
+            height: 5px; width: 100%;
+            background: linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,violet,red);
+            background-size: 300% 100%;
+            animation: rainbowMove 5s linear infinite;
+        }
+        @keyframes rainbowMove {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        header {
+            background: #111; color: white; position: sticky; top: 0;
+            z-index: 1000; box-shadow: 0 4px 20px #0002;
+        }
+        .header-content {
+            max-width: 1250px; margin: auto; padding: 18px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 15px;
+        }
+        .logo h1 {
+            color: #d6ad60; font-family: 'Playfair Display',serif;
+            font-size: 30px; letter-spacing: 3px;
+        }
+        .logo p { font-size: 10px; letter-spacing: 2px; color: #ddd; margin-top: 4px; }
+        nav { display: flex; gap: 20px; flex-wrap: wrap; }
+        nav a { font-size: 12px; font-weight: 700; transition: .3s; }
+        nav a:hover { color: #d6ad60; }
+        .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .header-actions a {
+            border: 1px solid #d6ad60; padding: 9px 12px; border-radius: 5px;
+            font-size: 11px; font-weight: 700; color: #d6ad60;
+        }
+        .header-actions a:hover { background: #d6ad60; color: #111; }
+
+        .hero {
+            min-height: 480px; display: flex; align-items: center;
+            justify-content: center; text-align: center; color: white; padding: 60px 20px;
+            background: linear-gradient(#0009,#0009),
+            url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=85") center/cover;
+        }
+        .hero-content { max-width: 750px; animation: apparition 1.2s ease; }
+        @keyframes apparition {
+            from { opacity: 0; transform: translateY(35px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero h2 {
+            font-family: 'Playfair Display',serif;
+            font-size: clamp(35px,6vw,65px); margin-bottom: 18px;
+        }
+        .hero h2 span { color: #d6ad60; }
+        .wolof-welcome { animation: apparition 1.5s ease; letter-spacing: 2px; text-shadow: 0 4px 20px #0008; }
+        .wolof-welcome span {
+            color: #d6ad60; display: inline-block;
+            animation: eclatDore 2.5s ease-in-out infinite alternate;
+        }
+        @keyframes eclatDore {
+            from { text-shadow: 0 0 5px #d6ad60; }
+            to { text-shadow: 0 0 22px #d6ad60,0 0 35px #d6ad60; }
+        }
+        .hero p { line-height: 1.8; margin-bottom: 25px; font-size: 14px; }
+        .gold-button {
+            display: inline-block; background: #d6ad60; color: #111;
+            padding: 14px 25px; border-radius: 4px; font-weight: 800;
+            font-size: 12px; border: none; transition: .3s;
+        }
+        .gold-button:hover { background: white; transform: translateY(-3px); }
+
+        .section { max-width: 1250px; margin: auto; padding: 65px 20px; }
+        .section-title { text-align: center; margin-bottom: 35px; }
+        .section-title h2 { font-family: 'Playfair Display',serif; font-size: 32px; }
+        .section-title p { color: #777; font-size: 12px; margin-top: 10px; }
+        .gold-line { width: 65px; height: 3px; background: #d6ad60; margin: 14px auto; }
+
+        .categories { display: grid; grid-template-columns: repeat(4,1fr); gap: 15px; }
+        .category {
+            background: #171717; color: white; padding: 35px 15px;
+            text-align: center; border-radius: 7px; cursor: pointer;
+            transition: .3s; border-bottom: 3px solid #d6ad60;
+        }
+        .category:hover { transform: translateY(-7px); background: #292929; }
+        .category h3 { color: #d6ad60; font-size: 16px; }
+        .category p { font-size: 11px; margin-top: 8px; color: #ccc; }
+
+        .shop-tools {
+            display: flex; justify-content: space-between; gap: 12px;
+            flex-wrap: wrap; margin-bottom: 25px;
+        }
+        .shop-tools input {
+            flex: 1; min-width: 220px; padding: 13px;
+            border: 1px solid #ddd; border-radius: 5px; outline: none;
+        }
+        .shop-tools select {
+            padding: 13px; border: 1px solid #ddd;
+            border-radius: 5px; background: white;
+        }
+        .products { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; }
+        .product {
+            background: white; border-radius: 8px; overflow: hidden;
+            box-shadow: 0 4px 18px #0000000d; transition: .3s; position: relative;
+        }
+        .product:hover { transform: translateY(-6px); box-shadow: 0 12px 25px #00000018; }
+        .product-image {
+            height: 240px; background: #f1f1f1;
+            position: relative; overflow: hidden; cursor: zoom-in;
+        }
+        .product-image img {
+            width: 100%; height: 100%; object-fit: contain;
+            padding: 10px; transition: .4s;
+        }
+        .product:hover .product-image img { transform: scale(1.06); }
+        .gallery-hint {
+            position: absolute; bottom: 9px; right: 9px;
+            background: #171717cc; color: white; padding: 6px 9px;
+            border-radius: 4px; font-size: 10px; pointer-events: none;
+        }
+        .product-info { padding: 16px; }
+        .product-info h3 { font-size: 14px; margin-bottom: 8px; }
+        .product-category { color: #888; font-size: 10px; margin-bottom: 10px; }
+        .product-description { font-size: 11px; line-height: 1.6; color: #777; margin: 8px 0 12px; }
+        .product-options-info { font-size: 10px; color: #9b762f; margin-bottom: 10px; }
+        .price { color: #a47b31; font-weight: 800; font-size: 17px; margin-bottom: 12px; }
+        .old-price { color: #999; text-decoration: line-through; font-size: 12px; margin-left: 7px; }
+        .product-buttons { display: flex; gap: 7px; }
+        .add-button {
+            flex: 1; border: none; background: #171717; color: white;
+            padding: 11px 7px; border-radius: 4px; font-size: 10px; font-weight: 700;
+        }
+        .add-button:hover { background: #d6ad60; color: #111; }
+        .add-button:disabled { opacity: .5; cursor: not-allowed; }
+
+        .favorite-button {
+            width: 40px; min-width: 40px; border: 1px solid #ddd;
+            background: white; border-radius: 4px; font-size: 21px;
+            color: #777; transition: .2s;
+        }
+        .favorite-button:hover { color: #e53935; border-color: #e53935; }
+        .favorite-button.is-favorite {
+            color: #e53935; border-color: #e53935; background: #fff4f4;
+        }
+        .stock-label { color: #777; font-size: 10px; margin-bottom: 10px; }
+        .promo-label {
+            position: absolute; top: 12px; left: 12px;
+            background: #d6ad60; color: #111; padding: 7px 10px;
+            border-radius: 3px; font-size: 10px; font-weight: 800; z-index: 2;
+        }
+
+        /* AVIS DIRECTEMENT SOUS CHAQUE PRODUIT */
+
+        .product-reviews {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #eee;
+        }
+        .product-reviews-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .product-reviews-heading strong {
+            font-size: 11px;
+            color: #171717;
+        }
+        .product-review-count {
+            background: #f8f3e9;
+            color: #98702d;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+        .product-review-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .product-review-item:last-of-type {
+            border-bottom: none;
+        }
+        .product-review-client {
+            font-size: 11px;
+            font-weight: 800;
+            color: #222;
+        }
+        .product-review-stars {
+            color: #d6ad60;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin: 5px 0;
+        }
+        .product-review-comment {
+            color: #666;
+            font-size: 11px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+        .no-product-review {
+            color: #999;
+            font-size: 10px;
+            line-height: 1.6;
+            padding: 8px 0;
+        }
+        .product-review-details {
+            margin-top: 12px;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+        .product-review-details summary {
+            cursor: pointer;
+            color: #98702d;
+            font-size: 10px;
+            font-weight: 800;
+            list-style: none;
+        }
+        .product-review-details summary::-webkit-details-marker {
+            display: none;
+        }
+        .product-review-details summary::before {
+            content: "+";
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 18px;
+            height: 18px;
+            margin-right: 7px;
+            background: #f8f3e9;
+            border-radius: 50%;
+            font-size: 14px;
+        }
+        .product-review-details[open] summary::before {
+            content: "−";
+        }
+        .product-review-form {
+            display: grid;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .product-review-form input,
+        .product-review-form select,
+        .product-review-form textarea {
+            width: 100%;
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid #e2e2e2;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 11px;
+            background: white;
+        }
+        .product-review-form textarea {
+            min-height: 75px;
+            resize: vertical;
+        }
+        .product-review-form button {
+            width: 100%;
+            padding: 11px 8px;
+            font-size: 10px;
+        }
+
+        .cart-area {
+            background: white; border-radius: 8px; padding: 25px;
+            box-shadow: 0 4px 18px #0000000d;
+        }
+        .cart-area h3 { margin-bottom: 20px; }
+        .cart-item {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 10px; border-bottom: 1px solid #eee; padding: 12px 0; font-size: 12px;
+        }
+        .cart-item button { border: none; background: #eee; padding: 5px 9px; border-radius: 3px; }
+        .cart-total { text-align: right; font-size: 19px; font-weight: 800; margin: 20px 0; color: #a47b31; }
+
+        .promo-entry {
+            margin-top: 20px; padding: 18px;
+            background: #faf8f3; border: 1px solid #e9dfca; border-radius: 7px;
+        }
+        .promo-entry label {
+            display: block; font-size: 12px; font-weight: 700; margin-bottom: 10px;
+        }
+        .promo-controls { display: flex; gap: 8px; }
+        .promo-controls input {
+            flex: 1; min-width: 0; padding: 12px;
+            border: 1px solid #ddd; border-radius: 5px;
+            font-family: inherit; font-size: 12px; text-transform: uppercase;
+        }
+        .promo-controls button {
+            border: none; background: #171717; color: #d6ad60;
+            padding: 12px 16px; border-radius: 5px; font-size: 11px; font-weight: 800;
+        }
+        .promo-controls button:hover { background: #d6ad60; color: #111; }
+        #message-promo { margin-top: 10px; font-size: 11px; line-height: 1.5; }
+        .promo-success { color: #188044; }
+        .promo-error { color: #c62828; }
+        .cart-summary { margin-top: 18px; padding-top: 15px; border-top: 1px solid #eee; }
+        .cart-summary-line {
+            display: flex; justify-content: space-between; gap: 15px;
+            margin: 9px 0; font-size: 13px;
+        }
+        .cart-summary-line.discount { color: #188044; font-weight: 700; }
+        .cart-summary-line.final-total {
+            font-size: 19px; font-weight: 800; color: #a47b31;
+            border-top: 1px solid #eee; padding-top: 12px; margin-top: 12px;
+        }
+
+        .checkout-form { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 20px; }
+        .checkout-form input,.checkout-form textarea,.checkout-form select {
+            width: 100%; padding: 13px; border: 1px solid #ddd;
+            border-radius: 5px; font-family: inherit; font-size: 12px;
+        }
+        .checkout-form textarea { grid-column: 1/-1; min-height: 75px; }
+        .checkout-form button { grid-column: 1/-1; }
+        .payment-information {
+            grid-column: 1/-1; background: #171717; color: white;
+            padding: 17px; border-radius: 6px; font-size: 12px; line-height: 1.8;
+        }
+        .payment-information strong { color: #d6ad60; }
+
+        .review-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+        .review-card { background: white; padding: 22px; border-radius: 7px; box-shadow: 0 4px 15px #0000000d; }
+        .review-card h4 { margin-bottom: 8px; }
+        .review-card p { font-size: 12px; line-height: 1.7; color: #666; }
+        .empty-message { color: #777; text-align: center; padding: 20px; font-size: 13px; }
+
+        footer { background: #111; color: white; text-align: center; padding: 35px 15px; }
+        footer h2 { color: #d6ad60; font-family: 'Playfair Display',serif; margin-bottom: 10px; }
+        footer p { color: #bbb; font-size: 11px; line-height: 2; }
+        .whatsapp-float {
+            position: fixed; bottom: 20px; right: 20px; width: 55px; height: 55px;
+            background: #25d366; color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 27px; box-shadow: 0 5px 20px #0003; z-index: 999;
+        }
+        .hidden { display: none !important; }
+
+        .options-modal {
+            display: none; position: fixed; inset: 0; background: #000b;
+            z-index: 3000; align-items: center; justify-content: center; padding: 15px;
+        }
+        .options-modal.active { display: flex; }
+        .options-content {
+            background: white; width: 100%; max-width: 430px; border-radius: 10px;
+            padding: 25px; position: relative; animation: apparition .3s ease;
+            max-height: 90vh; overflow-y: auto;
+        }
+        .options-content h2 { font-family: 'Playfair Display',serif; margin-bottom: 8px; color: #a47b31; }
+        .options-content p { color: #777; font-size: 12px; margin-bottom: 18px; }
+        .options-close {
+            position: absolute; right: 15px; top: 12px; border: none;
+            background: #eee; width: 32px; height: 32px; border-radius: 50%; font-size: 18px;
+        }
+        .option-field { margin: 16px 0; }
+        .option-field label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 8px; }
+        .option-field select {
+            width: 100%; padding: 13px; border: 1px solid #ddd;
+            border-radius: 5px; background: white; font-family: inherit;
+        }
+        .options-confirm { width: 100%; margin-top: 12px; }
+
+        .gallery-modal {
+            display: none; position: fixed; inset: 0; z-index: 5000;
+            background: rgba(0,0,0,.96); align-items: center; justify-content: center; padding: 15px;
+        }
+        .gallery-modal.active { display: flex; }
+        .gallery-content {
+            width: 100%; max-width: 950px; max-height: 95vh;
+            display: flex; flex-direction: column; align-items: center; position: relative;
+        }
+        .gallery-display {
+            width: 100%; height: min(65vh,650px);
+            display: flex; justify-content: center; align-items: center;
+        }
+        .gallery-display img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .gallery-display video { max-width: 100%; max-height: 100%; }
+        .gallery-close {
+            position: absolute; top: -12px; right: 0; transform: translateY(-100%);
+            border: none; background: #d6ad60; color: #111;
+            border-radius: 50%; width: 42px; height: 42px; font-size: 22px;
+        }
+        .gallery-navigation {
+            display: flex; justify-content: center; align-items: center;
+            gap: 25px; margin-top: 15px; color: white;
+        }
+        .gallery-navigation button {
+            background: #d6ad60; color: #111; border: none;
+            border-radius: 5px; padding: 10px 17px; font-size: 20px;
+        }
+        .gallery-thumbnails {
+            display: flex; gap: 10px; justify-content: center;
+            flex-wrap: wrap; margin-top: 18px;
+        }
+        .gallery-thumbnails button {
+            width: 65px; height: 65px; border: 2px solid transparent;
+            border-radius: 5px; overflow: hidden; background: #333; color: white;
+        }
+        .gallery-thumbnails button.active { border-color: #d6ad60; }
+        .gallery-thumbnails img { width: 100%; height: 100%; object-fit: contain; }
+        .gallery-thumbnails span { font-size: 11px; }
+        .gallery-counter { color: white; font-size: 12px; margin-top: 10px; }
+
+        @media(max-width:900px) {
+            .products { grid-template-columns: repeat(3,1fr); }
+            .categories { grid-template-columns: repeat(2,1fr); }
+            .header-content { justify-content: center; text-align: center; }
+        }
+        @media(max-width:600px) {
+            .products { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+            .product-image { height: 175px; }
+            .product-info { padding: 10px; }
+            .product-info h3 { font-size: 12px; }
+            .price { font-size: 14px; }
+            .categories { gap: 10px; }
+            .category { padding: 25px 8px; }
+            nav { justify-content: center; gap: 12px; }
+            nav a { font-size: 10px; }
+            .header-actions { justify-content: center; }
+            .header-actions a { font-size: 9px; padding: 8px; }
+            .hero { min-height: 390px; }
+            .review-grid { grid-template-columns: 1fr; }
+            .checkout-form { grid-template-columns: 1fr; }
+            .checkout-form textarea,.checkout-form button,.payment-information { grid-column: auto; }
+            .cart-item { align-items: flex-start; flex-direction: column; }
+            .gallery-display { height: 55vh; }
+            .gallery-thumbnails button { width: 50px; height: 50px; }
+            .promo-controls { flex-direction: column; }
+            .promo-controls button { width: 100%; }
+            .product-review-form input,
+            .product-review-form select,
+            .product-review-form textarea { font-size: 10px; }
+            .product-review-client { font-size: 10px; }
+            .product-review-comment { font-size: 10px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="rainbow-bar"></div>
+
+<header>
+    <div class="header-content">
+        <a href="{{ url_for('accueil') }}" class="logo">
+            <h1>RIO STORE</h1>
+            <p>L'ÉLÉGANCE À VOTRE PORTÉE</p>
+        </a>
+
+        <nav>
+            <a href="#accueil">ACCUEIL</a>
+            <a href="#categories">CATÉGORIES</a>
+            <a href="#boutique">BOUTIQUE</a>
+            <a href="#nouveautes">NOUVEAUTÉS</a>
+            <a href="#meilleures-ventes">TOP VENTES</a>
+            <a href="#avis">AVIS</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="#favoris">♡ FAVORIS <span id="favorite-count">0</span></a>
+            <a href="#panier">🛒 PANIER <span id="cart-count">0</span></a>
+            <a href="{{ url_for('suivi_commande') }}">SUIVI</a>
+            <a href="{{ url_for('connexion_admin') }}">ADMIN</a>
+        </div>
+    </div>
+    <div class="rainbow-bar"></div>
+</header>
+
+<section class="hero" id="accueil">
+    <div class="hero-content">
+        <h2 class="wolof-welcome">
+            <span>DALAL AK JÀMM</span>
+            <br>CI RIO STORE
+        </h2>
+        <p>
+            Découvrez une collection exceptionnelle de vêtements,
+            chaussures et accessoires. Le style, la qualité et
+            l'élégance à votre portée.
+        </p>
+        <a href="#boutique" class="gold-button">DÉCOUVRIR LA COLLECTION</a>
+    </div>
+</section>
+
+<section class="section" id="categories">
+    <div class="section-title">
+        <h2>Nos catégories</h2>
+        <div class="gold-line"></div>
+        <p>Découvrez nos différentes collections</p>
+    </div>
+
+    <div class="categories">
+        <div class="category" onclick="filtrer('Hommes')">
+            <h3>HOMMES</h3><p>Style et élégance masculine</p>
+        </div>
+        <div class="category" onclick="filtrer('Femmes')">
+            <h3>FEMMES</h3><p>Élégance au quotidien</p>
+        </div>
+        <div class="category" onclick="filtrer('Chaussures')">
+            <h3>CHAUSSURES</h3><p>Le style jusqu'aux pieds</p>
+        </div>
+        <div class="category" onclick="filtrer('Accessoires')">
+            <h3>ACCESSOIRES</h3><p>La touche finale</p>
+        </div>
+    </div>
+</section>
+
+<!-- BOUTIQUE -->
+<section class="section" id="boutique">
+    <div class="section-title">
+        <h2>Notre boutique</h2>
+        <div class="gold-line"></div>
+        <p>Les articles disponibles chez RIO STORE</p>
+    </div>
+
+    <div class="shop-tools">
+        <input type="search" id="recherche" placeholder="Rechercher un produit..." oninput="rechercherProduits()">
+        <select id="filtre-categorie" onchange="filtrerProduits()">
+            <option value="">Toutes les catégories</option>
+            <option value="Hommes">Hommes</option>
+            <option value="Femmes">Femmes</option>
+            <option value="Chaussures">Chaussures</option>
+            <option value="Accessoires">Accessoires</option>
+        </select>
+    </div>
+
+    <div class="products" id="liste-produits">
+        {% for produit in produits %}
+        {% set prix_final = calculer_prix(produit) %}
+        {% set tailles_produit = produit.tailles|json_list %}
+        {% set couleurs_produit = produit.couleurs|json_list %}
+        {% set avis_produit = avis_par_produit.get(produit.id, []) %}
+        {% set ns = namespace(images=[]) %}
+
+        {% if produit.image %}
+            {% set ns.images = ns.images + [produit.image] %}
+        {% endif %}
+        {% for photo in produit.images|json_list %}
+            {% if photo and photo not in ns.images and ns.images|length < 3 %}
+                {% set ns.images = ns.images + [photo] %}
+            {% endif %}
+        {% endfor %}
+
+        <article class="product" data-nom="{{ produit.nom|lower }}" data-category="{{ produit.categorie }}" data-id="{{ produit.id }}">
+            {% if produit.promotion and produit.promotion > 0 %}
+                <span class="promo-label">-{{ produit.promotion }}%</span>
+            {% endif %}
+
+            <div class="product-image"
+                 data-images='{{ ns.images|tojson|forceescape }}'
+                 data-video="{{ produit.video|default('',true)|e }}"
+                 onclick="ouvrirGalerie(this)">
+                {% if produit.image %}
+                    <img src="{{ url_for('static', filename='images/' ~ produit.image) }}" alt="{{ produit.nom }}" loading="lazy">
+                {% else %}
+                    <img src="https://placehold.co/500x500?text=RIO+STORE" alt="Image indisponible">
+                {% endif %}
+                {% if ns.images|length > 1 or produit.video %}
+                    <span class="gallery-hint">⌕ Voir les photos</span>
+                {% endif %}
+            </div>
+
+            <div class="product-info">
+                <div class="product-category">{{ produit.categorie }}</div>
+                <h3>{{ produit.nom }}</h3>
+
+                {% if produit.description %}
+                    <div class="product-description">{{ produit.description }}</div>
+                {% endif %}
+
+                {% if tailles_produit or couleurs_produit %}
+                    <div class="product-options-info">
+                        {% if tailles_produit %}Tailles disponibles{% endif %}
+                        {% if tailles_produit and couleurs_produit %} • {% endif %}
+                        {% if couleurs_produit %}Couleurs disponibles{% endif %}
+                    </div>
+                {% endif %}
+
+                <div class="price">
+                    {{ "{:,.0f}".format(prix_final).replace(",", " ") }} FCFA
+                    {% if produit.promotion and produit.promotion > 0 %}
+                        <span class="old-price">{{ "{:,.0f}".format(produit.prix).replace(",", " ") }} FCFA</span>
+                    {% endif %}
+                </div>
+
+                <div class="stock-label">
+                    {% if produit.quantite > 0 %}
+                        En stock : {{ produit.quantite }}
+                    {% else %}
+                        Rupture de stock
+                    {% endif %}
+                </div>
+
+                <div class="product-buttons">
+                    {% if produit.quantite > 0 %}
+                        <button class="add-button" onclick='preparerAjoutProduit(
+                            {{ produit.id }},
+                            {{ produit.nom|tojson }},
+                            {{ prix_final|int }},
+                            {{ produit.quantite }},
+                            {{ tailles_produit|tojson }},
+                            {{ couleurs_produit|tojson }}
+                        )'>AJOUTER AU PANIER</button>
+                    {% else %}
+                        <button class="add-button" disabled>INDISPONIBLE</button>
+                    {% endif %}
+
+                    <button type="button"
+                            class="favorite-button"
+                            data-favorite-id="{{ produit.id }}"
+                            onclick='ajouterFavoris(
+                                {{ produit.id }},
+                                {{ produit.nom|tojson }},
+                                {{ prix_final|int }},
+                                {{ (url_for("static", filename="images/" ~ produit.image) if produit.image else "https://placehold.co/500x500?text=RIO+STORE")|tojson }}
+                            )'
+                            title="Ajouter aux favoris"
+                            aria-label="Ajouter aux favoris">♡</button>
+                </div>
+
+                <!-- AVIS DU PRODUIT -->
+                <div class="product-reviews">
+                    <div class="product-reviews-heading">
+                        <strong>AVIS CLIENTS</strong>
+                        <span class="product-review-count">{{ avis_produit|length }} avis</span>
+                    </div>
+
+                    {% for avis_item in avis_produit %}
+                        <div class="product-review-item">
+                            <div class="product-review-client">{{ avis_item.nom_client }}</div>
+
+                            <div class="product-review-stars" aria-label="Note {{ avis_item.note }} sur 5">
+                                {% for i in range(avis_item.note|int) %}★{% endfor %}{% for i in range(5 - avis_item.note|int) %}☆{% endfor %}
+                            </div>
+
+                            <p class="product-review-comment">{{ avis_item.commentaire }}</p>
+                        </div>
+                    {% else %}
+                        <p class="no-product-review">Aucun avis publié pour ce produit. Soyez le premier à donner votre avis !</p>
+                    {% endfor %}
+
+                    <details class="product-review-details">
+                        <summary>DONNER MON AVIS SUR CE PRODUIT</summary>
+
+                        <form class="product-review-form"
+                              method="POST"
+                              action="{{ url_for('ajouter_avis') }}">
+
+                            <input type="hidden" name="produit_id" value="{{ produit.id }}">
+
+                            <input type="text"
+                                   name="nom"
+                                   placeholder="Votre nom"
+                                   maxlength="80"
+                                   required>
+
+                            <select name="note" required>
+                                <option value="">Choisir une note</option>
+                                <option value="5">★★★★★ - Excellent</option>
+                                <option value="4">★★★★ - Très bien</option>
+                                <option value="3">★★★ - Bien</option>
+                                <option value="2">★★ - Moyen</option>
+                                <option value="1">★ - À améliorer</option>
+                            </select>
+
+                            <textarea name="commentaire"
+                                      placeholder="Votre commentaire sur ce produit..."
+                                      maxlength="1000"
+                                      required></textarea>
+
+                            <button type="submit" class="gold-button">
+                                ENVOYER MON AVIS
+                            </button>
+
+                            <p style="font-size:9px;color:#888;line-height:1.5;">
+                                Votre avis sera visible après validation par RIO STORE.
+                            </p>
+                        </form>
+                    </details>
+                </div>
+            </div>
+        </article>
+        {% else %}
+            <p class="empty-message">Aucun produit disponible pour le moment.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- NOUVEAUTÉS -->
+<section class="section" id="nouveautes">
+    <div class="section-title">
+        <h2>Nos nouveautés</h2>
+        <div class="gold-line"></div>
+        <p>Découvrez les derniers articles ajoutés</p>
+    </div>
+
+    <div class="products">
+        {% for produit in nouveautes %}
+        {% set prix_final = calculer_prix(produit) %}
+        {% set tailles_produit = produit.tailles|json_list %}
+        {% set couleurs_produit = produit.couleurs|json_list %}
+        {% set avis_produit = avis_par_produit.get(produit.id, []) %}
+        {% set ns = namespace(images=[]) %}
+        {% if produit.image %}{% set ns.images = ns.images + [produit.image] %}{% endif %}
+        {% for photo in produit.images|json_list %}
+            {% if photo and photo not in ns.images and ns.images|length < 3 %}
+                {% set ns.images = ns.images + [photo] %}
+            {% endif %}
+        {% endfor %}
+
+        <article class="product">
+            {% if produit.promotion and produit.promotion > 0 %}
+                <span class="promo-label">-{{ produit.promotion }}%</span>
+            {% endif %}
+            <div class="product-image" data-images='{{ ns.images|tojson|forceescape }}'
+                 data-video="{{ produit.video|default('',true)|e }}" onclick="ouvrirGalerie(this)">
+                {% if produit.image %}
+                    <img src="{{ url_for('static', filename='images/' ~ produit.image) }}" alt="{{ produit.nom }}" loading="lazy">
+                {% else %}
+                    <img src="https://placehold.co/500x500?text=RIO+STORE" alt="Image indisponible">
+                {% endif %}
+                {% if ns.images|length > 1 or produit.video %}<span class="gallery-hint">⌕ Voir les photos</span>{% endif %}
+            </div>
+
+            <div class="product-info">
+                <div class="product-category">{{ produit.categorie }}</div>
+                <h3>{{ produit.nom }}</h3>
+                {% if produit.description %}<div class="product-description">{{ produit.description }}</div>{% endif %}
+                <div class="price">{{ "{:,.0f}".format(prix_final).replace(",", " ") }} FCFA</div>
+
+                <div class="product-buttons">
+                    {% if produit.quantite > 0 %}
+                        <button class="add-button" onclick='preparerAjoutProduit(
+                            {{ produit.id }},{{ produit.nom|tojson }},{{ prix_final|int }},
+                            {{ produit.quantite }},{{ tailles_produit|tojson }},{{ couleurs_produit|tojson }}
+                        )'>AJOUTER AU PANIER</button>
+                    {% else %}
+                        <button class="add-button" disabled>INDISPONIBLE</button>
+                    {% endif %}
+                    <button type="button" class="favorite-button" data-favorite-id="{{ produit.id }}"
+                        onclick='ajouterFavoris({{ produit.id }},{{ produit.nom|tojson }},{{ prix_final|int }},
+                        {{ (url_for("static", filename="images/" ~ produit.image) if produit.image else "https://placehold.co/500x500?text=RIO+STORE")|tojson }})'
+                        title="Ajouter aux favoris">♡</button>
+                </div>
+
+                <!-- AVIS DU PRODUIT -->
+                <div class="product-reviews">
+                    <div class="product-reviews-heading">
+                        <strong>AVIS CLIENTS</strong>
+                        <span class="product-review-count">{{ avis_produit|length }} avis</span>
+                    </div>
+
+                    {% for avis_item in avis_produit %}
+                        <div class="product-review-item">
+                            <div class="product-review-client">{{ avis_item.nom_client }}</div>
+                            <div class="product-review-stars">
+                                {% for i in range(avis_item.note|int) %}★{% endfor %}{% for i in range(5 - avis_item.note|int) %}☆{% endfor %}
+                            </div>
+                            <p class="product-review-comment">{{ avis_item.commentaire }}</p>
+                        </div>
+                    {% else %}
+                        <p class="no-product-review">Aucun avis publié pour ce produit.</p>
+                    {% endfor %}
+
+                    <details class="product-review-details">
+                        <summary>DONNER MON AVIS SUR CE PRODUIT</summary>
+                        <form class="product-review-form" method="POST" action="{{ url_for('ajouter_avis') }}">
+                            <input type="hidden" name="produit_id" value="{{ produit.id }}">
+                            <input type="text" name="nom" placeholder="Votre nom" maxlength="80" required>
+                            <select name="note" required>
+                                <option value="">Choisir une note</option>
+                                <option value="5">★★★★★ - Excellent</option>
+                                <option value="4">★★★★ - Très bien</option>
+                                <option value="3">★★★ - Bien</option>
+                                <option value="2">★★ - Moyen</option>
+                                <option value="1">★ - À améliorer</option>
+                            </select>
+                            <textarea name="commentaire" placeholder="Votre commentaire sur ce produit..." maxlength="1000" required></textarea>
+                            <button type="submit" class="gold-button">ENVOYER MON AVIS</button>
+                            <p style="font-size:9px;color:#888;">Votre avis sera publié après validation.</p>
+                        </form>
+                    </details>
+                </div>
+            </div>
+        </article>
+        {% else %}
+            <p class="empty-message">Nos prochaines nouveautés arrivent bientôt.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- MEILLEURES VENTES -->
+<section class="section" id="meilleures-ventes">
+    <div class="section-title">
+        <h2>Nos meilleures ventes</h2>
+        <div class="gold-line"></div>
+        <p>Les articles les plus appréciés de nos clients</p>
+    </div>
+
+    <div class="products">
+        {% for produit in meilleures_ventes %}
+        {% set prix_final = calculer_prix(produit) %}
+        {% set tailles_produit = produit.tailles|json_list %}
+        {% set couleurs_produit = produit.couleurs|json_list %}
+        {% set avis_produit = avis_par_produit.get(produit.id, []) %}
+        {% set ns = namespace(images=[]) %}
+        {% if produit.image %}{% set ns.images = ns.images + [produit.image] %}{% endif %}
+        {% for photo in produit.images|json_list %}
+            {% if photo and photo not in ns.images and ns.images|length < 3 %}
+                {% set ns.images = ns.images + [photo] %}
+            {% endif %}
+        {% endfor %}
+
+        <article class="product">
+            <span class="promo-label">TOP VENTE</span>
+            <div class="product-image" data-images='{{ ns.images|tojson|forceescape }}'
+                 data-video="{{ produit.video|default('',true)|e }}" onclick="ouvrirGalerie(this)">
+                {% if produit.image %}
+                    <img src="{{ url_for('static', filename='images/' ~ produit.image) }}" alt="{{ produit.nom }}" loading="lazy">
+                {% else %}
+                    <img src="https://placehold.co/500x500?text=RIO+STORE" alt="Image indisponible">
+                {% endif %}
+                {% if ns.images|length > 1 or produit.video %}<span class="gallery-hint">⌕ Voir les photos</span>{% endif %}
+            </div>
+
+            <div class="product-info">
+                <div class="product-category">{{ produit.categorie }}</div>
+                <h3>{{ produit.nom }}</h3>
+                <div class="price">{{ "{:,.0f}".format(prix_final).replace(",", " ") }} FCFA</div>
+
+                <div class="product-buttons">
+                    {% if produit.quantite > 0 %}
+                        <button class="add-button" onclick='preparerAjoutProduit(
+                            {{ produit.id }},{{ produit.nom|tojson }},{{ prix_final|int }},
+                            {{ produit.quantite }},{{ tailles_produit|tojson }},{{ couleurs_produit|tojson }}
+                        )'>AJOUTER AU PANIER</button>
+                    {% else %}
+                        <button class="add-button" disabled>INDISPONIBLE</button>
+                    {% endif %}
+                    <button type="button" class="favorite-button" data-favorite-id="{{ produit.id }}"
+                        onclick='ajouterFavoris({{ produit.id }},{{ produit.nom|tojson }},{{ prix_final|int }},
+                        {{ (url_for("static", filename="images/" ~ produit.image) if produit.image else "https://placehold.co/500x500?text=RIO+STORE")|tojson }})'
+                        title="Ajouter aux favoris">♡</button>
+                </div>
+
+                <!-- AVIS DU PRODUIT -->
+                <div class="product-reviews">
+                    <div class="product-reviews-heading">
+                        <strong>AVIS CLIENTS</strong>
+                        <span class="product-review-count">{{ avis_produit|length }} avis</span>
+                    </div>
+
+                    {% for avis_item in avis_produit %}
+                        <div class="product-review-item">
+                            <div class="product-review-client">{{ avis_item.nom_client }}</div>
+                            <div class="product-review-stars">
+                                {% for i in range(avis_item.note|int) %}★{% endfor %}{% for i in range(5 - avis_item.note|int) %}☆{% endfor %}
+                            </div>
+                            <p class="product-review-comment">{{ avis_item.commentaire }}</p>
+                        </div>
+                    {% else %}
+                        <p class="no-product-review">Aucun avis publié pour ce produit.</p>
+                    {% endfor %}
+
+                    <details class="product-review-details">
+                        <summary>DONNER MON AVIS SUR CE PRODUIT</summary>
+                        <form class="product-review-form" method="POST" action="{{ url_for('ajouter_avis') }}">
+                            <input type="hidden" name="produit_id" value="{{ produit.id }}">
+                            <input type="text" name="nom" placeholder="Votre nom" maxlength="80" required>
+                            <select name="note" required>
+                                <option value="">Choisir une note</option>
+                                <option value="5">★★★★★ - Excellent</option>
+                                <option value="4">★★★★ - Très bien</option>
+                                <option value="3">★★★ - Bien</option>
+                                <option value="2">★★ - Moyen</option>
+                                <option value="1">★ - À améliorer</option>
+                            </select>
+                            <textarea name="commentaire" placeholder="Votre commentaire sur ce produit..." maxlength="1000" required></textarea>
+                            <button type="submit" class="gold-button">ENVOYER MON AVIS</button>
+                            <p style="font-size:9px;color:#888;">Votre avis sera publié après validation.</p>
+                        </form>
+                    </details>
+                </div>
+            </div>
+        </article>
+        {% else %}
+            <p class="empty-message">Les meilleures ventes apparaîtront ici.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- FAVORIS -->
+<section class="section" id="favoris">
+    <div class="section-title">
+        <h2>Mes favoris ♡</h2>
+        <div class="gold-line"></div>
+        <p>Vos produits préférés</p>
+    </div>
+    <div id="liste-favoris" class="products">
+        <p class="empty-message">Aucun favori pour le moment.</p>
+    </div>
+</section>
+
+<!-- PANIER -->
+<section class="section" id="panier">
+    <div class="section-title">
+        <h2>Mon panier</h2>
+        <div class="gold-line"></div>
+        <p>Vérifiez vos articles avant de commander</p>
+    </div>
+
+    <div class="cart-area">
+        <h3>🛒 Votre sélection</h3>
+        <div id="contenu-panier"><p class="empty-message">Votre panier est vide.</p></div>
+
+        <div class="promo-entry">
+            <label for="saisie-code-promo">Vous avez un code promotionnel ?</label>
+            <div class="promo-controls">
+                <input type="text" id="saisie-code-promo" placeholder="Saisir votre code promo" maxlength="30" autocomplete="off">
+                <button type="button" onclick="appliquerCodePromo()">APPLIQUER</button>
+            </div>
+            <p id="message-promo" aria-live="polite"></p>
+        </div>
+
+        <div class="cart-summary">
+            <div class="cart-summary-line">
+                <span>Sous-total :</span>
+                <strong><span id="sous-total-panier">0</span> FCFA</strong>
+            </div>
+            <div class="cart-summary-line discount" id="ligne-remise" style="display:none;">
+                <span>Réduction :</span>
+                <strong>-<span id="montant-remise">0</span> FCFA</strong>
+            </div>
+            <div class="cart-summary-line final-total">
+                <span>Total à payer :</span>
+                <strong><span id="total-panier">0</span> FCFA</strong>
+            </div>
+        </div>
+
+        <form class="checkout-form" method="POST" action="{{ url_for('commander') }}" onsubmit="return preparerCommande()">
+            <input type="text" name="nom" placeholder="Votre nom complet" required>
+            <input type="tel" name="telephone" placeholder="Votre numéro de téléphone" required>
+            <textarea name="adresse" placeholder="Votre adresse de livraison" required></textarea>
+
+            <select name="moyen_paiement" required>
+                <option value="">Choisir votre moyen de paiement</option>
+                <option value="Wave">Wave</option>
+                <option value="Orange Money">Orange Money</option>
+            </select>
+
+            <div class="payment-information">
+                <strong>PAIEMENT MANUEL RIO STORE</strong><br>
+                Numéro de réception : <strong>+221 76 744 98 60</strong><br>
+                Choisissez Wave ou Orange Money, puis effectuez le transfert.
+                Votre paiement sera vérifié manuellement avant confirmation de votre commande.
+            </div>
+
+            <input type="hidden" name="panier" id="panier-input">
+            <input type="hidden" name="code_promo" id="code_promo">
+            <button type="submit" class="gold-button">CONFIRMER MA COMMANDE</button>
+        </form>
+
+        <p style="font-size:11px;color:#777;margin-top:15px;line-height:1.7;">
+            Après validation, WhatsApp s'ouvrira avec les détails de votre commande
+            et le moyen de paiement choisi. Pensez à envoyer votre preuve de paiement.
+        </p>
+    </div>
+</section>
+
+<!-- AVIS CLIENTS -->
+<section class="section" id="avis">
+    <div class="section-title">
+        <h2>Avis de nos clients</h2>
+        <div class="gold-line"></div>
+        <p>Les avis sont également affichés directement sous chaque produit.</p>
+    </div>
+
+    <div class="review-grid">
+        {% for avis_item in avis %}
+            <div class="review-card">
+                <h4>{{ avis_item.nom_client }}</h4>
+                <div style="color:#d6ad60;margin-bottom:10px;">
+                    {% for i in range(avis_item.note|int) %}★{% endfor %}{% for i in range(5 - avis_item.note|int) %}☆{% endfor %}
+                </div>
+                <p>{{ avis_item.commentaire }}</p>
+                <p style="margin-top:10px;">Produit : {{ avis_item.nom_produit }}</p>
+            </div>
+        {% else %}
+            <p class="empty-message">Les avis publiés apparaîtront ici.</p>
+        {% endfor %}
+    </div>
+
+    <p style="text-align:center;color:#777;font-size:12px;margin-top:25px;line-height:1.8;">
+        Pour donner votre avis, ouvrez la fiche du produit concerné dans la boutique
+        et cliquez sur « DONNER MON AVIS SUR CE PRODUIT ».
+    </p>
+</section>
+
+<footer>
+    <h2>RIO STORE</h2>
+    <p>L'ÉLÉGANCE À VOTRE PORTÉE</p>
+    <p>Mode • Chaussures • Accessoires</p>
+
+    <p>
+        WhatsApp :
+        <a href="https://wa.me/221767449860">
+            +221 76 744 98 60
+        </a>
+    </p>
+
+    <p>
+        Appel normal :
+        <a href="tel:+221767449860">
+            +221 76 744 98 60
+        </a>
+    </p>
+
+    <p>© 2026 RIO STORE - Tous droits réservés.</p>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/221767449860" target="_blank" rel="noopener" title="Contacter RIO STORE">☎</a>
+<div class="rainbow-bar"></div>
+
+<!-- FENÊTRE OPTIONS -->
+<div class="options-modal" id="options-modal">
+    <div class="options-content">
+        <button type="button" class="options-close" onclick="fermerOptions()">✕</button>
+        <h2 id="options-nom-produit">Choisir les options</h2>
+        <p>Sélectionnez les options souhaitées avant d'ajouter cet article au panier.</p>
+
+        <div class="option-field hidden" id="champ-taille">
+            <label for="choix-taille">Choisir une taille</label>
+            <select id="choix-taille"><option value="">Sélectionner une taille</option></select>
+        </div>
+
+        <div class="option-field hidden" id="champ-couleur">
+            <label for="choix-couleur">Choisir une couleur</label>
+            <select id="choix-couleur"><option value="">Sélectionner une couleur</option></select>
+        </div>
+
+        <button type="button" class="gold-button options-confirm" onclick="confirmerOptions()">AJOUTER AU PANIER</button>
+    </div>
+</div>
+
+<!-- FENÊTRE GALERIE -->
+<div class="gallery-modal" id="gallery-modal" role="dialog" aria-modal="true" aria-label="Galerie du produit">
+    <div class="gallery-content">
+        <button type="button" class="gallery-close" onclick="fermerGalerie()" aria-label="Fermer la galerie">✕</button>
+        <div class="gallery-display" id="gallery-display"></div>
+        <div class="gallery-navigation">
+            <button type="button" onclick="changerMedia(-1)" aria-label="Photo précédente">❮</button>
+            <span id="gallery-counter">1 / 1</span>
+            <button type="button" onclick="changerMedia(1)" aria-label="Photo suivante">❯</button>
+        </div>
+        <div class="gallery-thumbnails" id="gallery-thumbnails"></div>
+    </div>
+</div>
+
+<script>
+"use strict";
+
+/* CHARGEMENT SÉCURISÉ DU STOCKAGE */
+
+function lireStockage(cle) {
+    try {
+        const valeur = localStorage.getItem(cle);
+        return valeur ? JSON.parse(valeur) : [];
+    } catch (erreur) {
+        console.warn("Données locales illisibles :", cle, erreur);
+        return [];
+    }
+}
+
+let panier = lireStockage("rioStorePanier");
+let favoris = lireStockage("rioStoreFavoris");
+
+if (!Array.isArray(panier)) panier = [];
+if (!Array.isArray(favoris)) favoris = [];
+
+let codePromoActif = "";
+let produitEnSelection = null;
+
+const TAUX_REMISE_PROMO = 10;
+
+function normaliserId(id) {
+    return String(id);
+}
+
+function cleArticle(article) {
+    return [
+        normaliserId(article.id),
+        article.taille || "",
+        article.couleur || ""
+    ].join("|");
+}
+
+function sauvegarderPanier() {
+    localStorage.setItem("rioStorePanier", JSON.stringify(panier));
+    afficherPanier();
+}
+
+function sauvegarderFavoris() {
+    localStorage.setItem("rioStoreFavoris", JSON.stringify(favoris));
+    afficherFavoris();
+    actualiserCoeursFavoris();
+}
+
+/* OPTIONS TAILLE ET COULEUR */
+
+function preparerAjoutProduit(id, nom, prix, stock, tailles, couleurs) {
+    tailles = Array.isArray(tailles) ? tailles : [];
+    couleurs = Array.isArray(couleurs) ? couleurs : [];
+
+    if (tailles.length === 0 && couleurs.length === 0) {
+        ajouterPanier(id, nom, prix, stock, "", "");
+        return;
+    }
+
+    produitEnSelection = { id, nom, prix, stock, tailles, couleurs };
+
+    document.getElementById("options-nom-produit").textContent = nom;
+
+    const champTaille = document.getElementById("champ-taille");
+    const champCouleur = document.getElementById("champ-couleur");
+    const selectTaille = document.getElementById("choix-taille");
+    const selectCouleur = document.getElementById("choix-couleur");
+
+    selectTaille.innerHTML = '<option value="">Sélectionner une taille</option>';
+    selectCouleur.innerHTML = '<option value="">Sélectionner une couleur</option>';
+
+    champTaille.classList.toggle("hidden", tailles.length === 0);
+    champCouleur.classList.toggle("hidden", couleurs.length === 0);
+
+    tailles.forEach(taille => {
+        const option = document.createElement("option");
+        option.value = taille;
+        option.textContent = taille;
+        selectTaille.appendChild(option);
+    });
+
+    couleurs.forEach(couleur => {
+        const option = document.createElement("option");
+        option.value = couleur;
+        option.textContent = couleur;
+        selectCouleur.appendChild(option);
+    });
+
+    document.getElementById("options-modal").classList.add("active");
+}
+
+function fermerOptions() {
+    document.getElementById("options-modal").classList.remove("active");
+    produitEnSelection = null;
+}
+
+function confirmerOptions() {
+    if (!produitEnSelection) return;
+
+    const taille = document.getElementById("choix-taille").value;
+    const couleur = document.getElementById("choix-couleur").value;
+
+    if (produitEnSelection.tailles.length > 0 && !taille) {
+        alert("Veuillez choisir une taille.");
+        return;
+    }
+
+    if (produitEnSelection.couleurs.length > 0 && !couleur) {
+        alert("Veuillez choisir une couleur.");
+        return;
+    }
+
+    const produit = produitEnSelection;
+    fermerOptions();
+
+    ajouterPanier(produit.id, produit.nom, produit.prix, produit.stock, taille, couleur);
+}
+
+/* PANIER */
+
+function ajouterPanier(id, nom, prix, stock, taille = "", couleur = "") {
+    const cle = [normaliserId(id), taille || "", couleur || ""].join("|");
+    const article = panier.find(p => cleArticle(p) === cle);
+
+    const quantiteTotale = panier
+        .filter(p => normaliserId(p.id) === normaliserId(id))
+        .reduce((total, p) => total + Number(p.quantite || 0), 0);
+
+    if (quantiteTotale >= Number(stock)) {
+        alert("Stock maximum atteint pour ce produit.");
+        return;
+    }
+
+    if (article) {
+        article.quantite = Number(article.quantite || 0) + 1;
+    } else {
+        panier.push({
+            id: normaliserId(id),
+            nom: nom,
+            prix: Number(prix),
+            quantite: 1,
+            stock: Number(stock),
+            taille: taille,
+            couleur: couleur
+        });
+    }
+
+    sauvegarderPanier();
+    alert(nom + " ajouté au panier !");
+}
+
+function retirerPanier(cle) {
+    panier = panier.filter(p => cleArticle(p) !== cle);
+    sauvegarderPanier();
+}
+
+function changerQuantite(cle, changement) {
+    const article = panier.find(p => cleArticle(p) === cle);
+    if (!article) return;
+
+    const quantiteProduit = panier
+        .filter(p => normaliserId(p.id) === normaliserId(article.id))
+        .reduce((total, p) => total + Number(p.quantite || 0), 0);
+
+    if (changement > 0 && quantiteProduit >= Number(article.stock)) {
+        alert("Stock maximum atteint.");
+        return;
+    }
+
+    article.quantite = Number(article.quantite) + changement;
+
+    if (article.quantite <= 0) {
+        retirerPanier(cle);
+        return;
+    }
+
+    sauvegarderPanier();
+}
+
+function calculerTotal() {
+    return panier.reduce(
+        (total, article) => total + Number(article.prix) * Number(article.quantite),
+        0
+    );
+}
+
+/* CALCUL ET APPLICATION DU CODE PROMO */
+
+function calculerRemise() {
+    if (codePromoActif !== "RIO10") return 0;
+    return calculerTotal() * TAUX_REMISE_PROMO / 100;
+}
+
+function appliquerCodePromo() {
+    const champ = document.getElementById("saisie-code-promo");
+    const message = document.getElementById("message-promo");
+    const code = champ.value.trim().toUpperCase();
+
+    message.className = "";
+
+    if (panier.length === 0) {
+        codePromoActif = "";
+        message.textContent = "Ajoutez d'abord un produit à votre panier.";
+        message.classList.add("promo-error");
+        afficherPanier();
+        return;
+    }
+
+    if (!code) {
+        codePromoActif = "";
+        document.getElementById("code_promo").value = "";
+        message.textContent = "Veuillez saisir un code promotionnel.";
+        message.classList.add("promo-error");
+        afficherPanier();
+        return;
+    }
+
+    if (code === "RIO10") {
+        codePromoActif = code;
+        champ.value = code;
+        document.getElementById("code_promo").value = code;
+
+        message.textContent = "Code accepté ! Votre réduction de 10 % est appliquée.";
+        message.classList.add("promo-success");
+    } else {
+        codePromoActif = "";
+        document.getElementById("code_promo").value = "";
+
+        message.textContent = "Code promotionnel invalide. Vérifiez votre saisie.";
+        message.classList.add("promo-error");
+    }
+
+    afficherPanier();
+}
+
+function afficherPanier() {
+    const contenu = document.getElementById("contenu-panier");
+    const totalElement = document.getElementById("total-panier");
+    const compteur = document.getElementById("cart-count");
+
+    compteur.textContent = panier.reduce(
+        (total, p) => total + Number(p.quantite || 0), 0
+    );
+
+    if (panier.length === 0) {
+        contenu.innerHTML = '<p class="empty-message">Votre panier est vide.</p>';
+
+        codePromoActif = "";
+        document.getElementById("code_promo").value = "";
+        document.getElementById("saisie-code-promo").value = "";
+
+        const message = document.getElementById("message-promo");
+        message.textContent = "";
+        message.className = "";
+    } else {
+        contenu.innerHTML = panier.map(article => {
+            const cle = cleArticle(article);
+            let details = "";
+
+            if (article.taille) {
+                details += "Taille : " + echapperHTML(article.taille) + "<br>";
+            }
+            if (article.couleur) {
+                details += "Couleur : " + echapperHTML(article.couleur) + "<br>";
+            }
+
+            return `
+                <div class="cart-item">
+                    <div>
+                        <strong>${echapperHTML(article.nom)}</strong><br>
+                        ${details}
+                        ${Number(article.prix).toLocaleString("fr-FR")} FCFA
+                    </div>
+                    <div>
+                        <button type="button" onclick="changerQuantite('${echapperJS(cle)}',-1)">−</button>
+                        <strong>${Number(article.quantite)}</strong>
+                        <button type="button" onclick="changerQuantite('${echapperJS(cle)}',1)">+</button>
+                        <button type="button" onclick="retirerPanier('${echapperJS(cle)}')">✕</button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    const sousTotal = calculerTotal();
+    const remise = calculerRemise();
+    const totalFinal = Math.max(0, sousTotal - remise);
+
+    document.getElementById("sous-total-panier").textContent =
+        sousTotal.toLocaleString("fr-FR");
+
+    document.getElementById("montant-remise").textContent =
+        remise.toLocaleString("fr-FR");
+
+    totalElement.textContent =
+        totalFinal.toLocaleString("fr-FR");
+
+    document.getElementById("ligne-remise").style.display =
+        remise > 0 ? "flex" : "none";
+
+    document.getElementById("code_promo").value = codePromoActif;
+}
+
+/* FAVORIS */
+
+function ajouterFavoris(id, nom, prix, image) {
+    const idProduit = normaliserId(id);
+
+    const dejaPresent = favoris.some(
+        produit => normaliserId(produit.id) === idProduit
+    );
+
+    if (dejaPresent) {
+        favoris = favoris.filter(
+            produit => normaliserId(produit.id) !== idProduit
+        );
+        alert("Produit retiré des favoris.");
+    } else {
+        favoris.push({
+            id: idProduit,
+            nom: String(nom),
+            prix: Number(prix),
+            image: image || "https://placehold.co/500x500?text=RIO+STORE"
+        });
+        alert("Produit ajouté aux favoris !");
+    }
+
+    sauvegarderFavoris();
+}
+
+function retirerFavori(id) {
+    const idProduit = normaliserId(id);
+
+    favoris = favoris.filter(
+        produit => normaliserId(produit.id) !== idProduit
+    );
+
+    sauvegarderFavoris();
+}
+
+function afficherFavoris() {
+    const zone = document.getElementById("liste-favoris");
+    const compteur = document.getElementById("favorite-count");
+
+    compteur.textContent = favoris.length;
+
+    if (favoris.length === 0) {
+        zone.innerHTML = '<p class="empty-message">Aucun favori pour le moment.</p>';
+        return;
+    }
+
+    zone.innerHTML = favoris.map(produit => {
+        const image = produit.image || "https://placehold.co/500x500?text=RIO+STORE";
+
+        return `
+            <article class="product">
+                <div class="product-image" style="cursor:default;">
+                    <img src="${echapperHTML(image)}"
+                         alt="${echapperHTML(produit.nom)}"
+                         loading="lazy"
+                         onerror="this.src='https://placehold.co/500x500?text=RIO+STORE'">
+                </div>
+                <div class="product-info">
+                    <h3>${echapperHTML(produit.nom)}</h3>
+                    <div class="price">
+                        ${Number(produit.prix).toLocaleString("fr-FR")} FCFA
+                    </div>
+                    <button type="button"
+                            class="add-button"
+                            onclick="retirerFavori('${echapperJS(produit.id)}')">
+                        RETIRER DES FAVORIS
+                    </button>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+function actualiserCoeursFavoris() {
+    document.querySelectorAll(".favorite-button[data-favorite-id]").forEach(bouton => {
+        const id = normaliserId(bouton.dataset.favoriteId);
+        const present = favoris.some(p => normaliserId(p.id) === id);
+
+        bouton.classList.toggle("is-favorite", present);
+        bouton.textContent = present ? "♥" : "♡";
+        bouton.title = present ? "Retirer des favoris" : "Ajouter aux favoris";
+        bouton.setAttribute("aria-pressed", present ? "true" : "false");
+    });
+}
+
+/* SÉCURISATION DES TEXTES AFFICHÉS */
+
+function echapperHTML(texte) {
+    return String(texte ?? "").replace(/[&<>"']/g, function(caractere) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[caractere];
+    });
+}
+
+function echapperJS(texte) {
+    return String(texte ?? "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/\n/g, "\\n")
+        .replace(/\r/g, "\\r");
+}
+
+/* RECHERCHE ET FILTRES */
+
+function rechercherProduits() {
+    filtrerProduits();
+}
+
+function filtrer(categorie) {
+    document.getElementById("filtre-categorie").value = categorie;
+    filtrerProduits();
+
+    document.getElementById("boutique").scrollIntoView({ behavior: "smooth" });
+}
+
+function filtrerProduits() {
+    const recherche = document.getElementById("recherche").value.toLowerCase();
+    const categorie = document.getElementById("filtre-categorie").value.toLowerCase();
+
+    document.querySelectorAll("#liste-produits .product").forEach(produit => {
+        const nom = produit.dataset.nom || "";
+        const cat = (produit.dataset.category || "").toLowerCase();
+
+        const correspondNom = nom.includes(recherche);
+        const correspondCategorie = !categorie || cat === categorie;
+
+        produit.classList.toggle("hidden", !(correspondNom && correspondCategorie));
+    });
+}
+
+/* COMMANDE */
+
+function preparerCommande() {
+    if (panier.length === 0) {
+        alert("Votre panier est vide.");
+        return false;
+    }
+
+    document.getElementById("panier-input").value = JSON.stringify(panier);
+    document.getElementById("code_promo").value = codePromoActif;
+
+    return true;
+}
+
+/* GALERIE PHOTOS ET VIDÉOS */
+
+let galerieMedias = [];
+let galerieIndex = 0;
+
+function ouvrirGalerie(element) {
+    try {
+        const photos = JSON.parse(element.dataset.images || "[]");
+        const video = element.dataset.video || "";
+
+        galerieMedias = photos.map(photo => ({
+            type: "image",
+            src: "/static/images/" + encodeURIComponent(photo)
+        }));
+
+        if (video) {
+            galerieMedias.push({
+                type: "video",
+                src: "/static/videos/" + encodeURIComponent(video)
+            });
+        }
+
+        if (galerieMedias.length === 0) return;
+
+        galerieIndex = 0;
+        document.getElementById("gallery-modal").classList.add("active");
+        document.body.style.overflow = "hidden";
+        afficherMedia();
+
+    } catch (erreur) {
+        console.error("Erreur galerie :", erreur);
+        alert("Impossible d'ouvrir les photos de ce produit.");
+    }
+}
+
+function afficherMedia() {
+    const affichage = document.getElementById("gallery-display");
+    const compteur = document.getElementById("gallery-counter");
+    const miniatures = document.getElementById("gallery-thumbnails");
+
+    const media = galerieMedias[galerieIndex];
+    if (!media) return;
+
+    if (media.type === "image") {
+        const image = document.createElement("img");
+        image.src = media.src;
+        image.alt = "Photo du produit";
+        affichage.replaceChildren(image);
+    } else {
+        const video = document.createElement("video");
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+
+        const source = document.createElement("source");
+        source.src = media.src;
+        video.appendChild(source);
+        affichage.replaceChildren(video);
+    }
+
+    compteur.textContent = (galerieIndex + 1) + " / " + galerieMedias.length;
+
+    miniatures.innerHTML = galerieMedias.map((item,index) => {
+        if (item.type === "image") {
+            return `
+                <button type="button"
+                        class="${index === galerieIndex ? "active" : ""}"
+                        onclick="allerMedia(${index})"
+                        aria-label="Afficher la photo ${index + 1}">
+                    <img src="${item.src}" alt="">
+                </button>
+            `;
+        }
+
+        return `
+            <button type="button"
+                    class="${index === galerieIndex ? "active" : ""}"
+                    onclick="allerMedia(${index})"
+                    aria-label="Afficher la vidéo">
+                <span>▶ VIDÉO</span>
+            </button>
+        `;
+    }).join("");
+}
+
+function changerMedia(direction) {
+    if (galerieMedias.length === 0) return;
+
+    galerieIndex = (galerieIndex + direction + galerieMedias.length) % galerieMedias.length;
+    afficherMedia();
+}
+
+function allerMedia(index) {
+    galerieIndex = index;
+    afficherMedia();
+}
+
+function fermerGalerie() {
+    document.getElementById("gallery-modal").classList.remove("active");
+    document.getElementById("gallery-display").innerHTML = "";
+    document.body.style.overflow = "";
+    galerieMedias = [];
+    galerieIndex = 0;
+}
+
+/* FERMETURE DES FENÊTRES */
+
+document.getElementById("options-modal").addEventListener("click", function(e) {
+    if (e.target === this) fermerOptions();
+});
+
+document.getElementById("gallery-modal").addEventListener("click", function(e) {
+    if (e.target === this) fermerGalerie();
+});
+
+document.addEventListener("keydown", function(e) {
+    if (document.getElementById("gallery-modal").classList.contains("active")) {
+        if (e.key === "Escape") fermerGalerie();
+        if (e.key === "ArrowRight") changerMedia(1);
+        if (e.key === "ArrowLeft") changerMedia(-1);
+    }
+
+    if (e.key === "Escape") fermerOptions();
+});
+
+/* INITIALISATION DE LA PAGE */
+
+afficherPanier();
+afficherFavoris();
+actualiserCoeursFavoris();
+</script>
+
+</body>
+</html>
