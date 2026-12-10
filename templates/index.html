@@ -134,6 +134,16 @@
             background: #171717cc; color: white; padding: 6px 9px;
             border-radius: 4px; font-size: 10px; pointer-events: none;
         }
+        .badge-360 {
+            position: absolute; bottom: 9px; left: 9px; z-index: 2;
+            background: rgba(17,17,17,0.9); color: #d6ad60;
+            border: 1px solid #d6ad60; border-radius: 4px;
+            padding: 5px 8px; font-size: 10px; font-weight: 800;
+            letter-spacing: 0.5px; transition: .2s;
+        }
+        .badge-360:hover {
+            background: #d6ad60; color: #111;
+        }
         .product-info { padding: 16px; }
         .product-info h3 { font-size: 14px; margin-bottom: 8px; }
         .product-category { color: #888; font-size: 10px; margin-bottom: 10px; }
@@ -391,6 +401,42 @@
         }
         .gallery-display img { max-width: 100%; max-height: 100%; object-fit: contain; }
         .gallery-display video { max-width: 100%; max-height: 100%; }
+        .viewer-360 {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            user-select: none; -webkit-user-select: none;
+        }
+        .viewer-360-stage {
+            flex: 1; width: 100%; min-height: 0;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; cursor: grab; touch-action: pan-y;
+        }
+        .viewer-360-stage.is-dragging { cursor: grabbing; }
+        .viewer-360-stage img {
+            max-width: 100%; max-height: 100%;
+            object-fit: contain; pointer-events: none;
+        }
+        .viewer-360-controls {
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+            justify-content: center; margin-top: 10px; padding: 7px 14px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(214,173,96,0.45);
+            border-radius: 25px; color: white; font-size: 11px;
+            max-width: 100%;
+        }
+        .viewer-360-toggle {
+            background: #d6ad60; color: #111; border: none;
+            border-radius: 15px; padding: 5px 11px;
+            font-size: 11px; font-weight: 800;
+        }
+        .viewer-360-slider {
+            width: 120px; accent-color: #d6ad60; cursor: pointer;
+        }
+        .viewer-360-angle {
+            color: #d6ad60; font-weight: 700; min-width: 36px; text-align: center;
+        }
+        .viewer-360-hint { color: #ccc; font-size: 10px; }
         .gallery-close {
             position: absolute; top: -12px; right: 0; transform: translateY(-100%);
             border: none; background: #d6ad60; color: #111;
@@ -543,6 +589,7 @@
         {% set prix_final = calculer_prix(produit) %}
         {% set tailles_produit = produit.tailles|json_list %}
         {% set couleurs_produit = produit.couleurs|json_list %}
+        {% set images_360_produit = produit.images_360|json_list %}
         {% set avis_produit = avis_par_produit.get(produit.id, []) %}
         {% set ns = namespace(images=[]) %}
 
@@ -562,12 +609,20 @@
 
             <div class="product-image"
                  data-images='{{ ns.images|tojson|forceescape }}'
+                 data-images360='{{ images_360_produit|tojson|forceescape }}'
                  data-video="{{ produit.video|default('',true)|e }}"
                  onclick="ouvrirGalerie(this)">
                 {% if produit.image %}
                     <img src="{{ url_for('static', filename='images/' ~ produit.image) }}" alt="{{ produit.nom }}" loading="lazy">
                 {% else %}
                     <img src="https://placehold.co/500x500?text=RIO+STORE" alt="Image indisponible">
+                {% endif %}
+                {% if images_360_produit %}
+                    <button type="button"
+                            class="badge-360"
+                            onclick="ouvrirGalerie360(event, this.parentElement)"
+                            title="Voir le produit à 360°"
+                            aria-label="Voir le produit à 360°">↻ 360°</button>
                 {% endif %}
                 {% if ns.images|length > 1 or produit.video %}
                     <span class="gallery-hint">⌕ Voir les photos</span>
@@ -713,6 +768,7 @@
         {% set prix_final = calculer_prix(produit) %}
         {% set tailles_produit = produit.tailles|json_list %}
         {% set couleurs_produit = produit.couleurs|json_list %}
+        {% set images_360_produit = produit.images_360|json_list %}
         {% set avis_produit = avis_par_produit.get(produit.id, []) %}
         {% set ns = namespace(images=[]) %}
         {% if produit.image %}{% set ns.images = ns.images + [produit.image] %}{% endif %}
@@ -727,11 +783,19 @@
                 <span class="promo-label">-{{ produit.promotion }}%</span>
             {% endif %}
             <div class="product-image" data-images='{{ ns.images|tojson|forceescape }}'
+                 data-images360='{{ images_360_produit|tojson|forceescape }}'
                  data-video="{{ produit.video|default('',true)|e }}" onclick="ouvrirGalerie(this)">
                 {% if produit.image %}
                     <img src="{{ url_for('static', filename='images/' ~ produit.image) }}" alt="{{ produit.nom }}" loading="lazy">
                 {% else %}
                     <img src="https://placehold.co/500x500?text=RIO+STORE" alt="Image indisponible">
+                {% endif %}
+                {% if images_360_produit %}
+                    <button type="button"
+                            class="badge-360"
+                            onclick="ouvrirGalerie360(event, this.parentElement)"
+                            title="Voir le produit à 360°"
+                            aria-label="Voir le produit à 360°">↻ 360°</button>
                 {% endif %}
                 {% if ns.images|length > 1 or produit.video %}<span class="gallery-hint">⌕ Voir les photos</span>{% endif %}
             </div>
@@ -816,6 +880,7 @@
         {% set prix_final = calculer_prix(produit) %}
         {% set tailles_produit = produit.tailles|json_list %}
         {% set couleurs_produit = produit.couleurs|json_list %}
+        {% set images_360_produit = produit.images_360|json_list %}
         {% set avis_produit = avis_par_produit.get(produit.id, []) %}
         {% set ns = namespace(images=[]) %}
         {% if produit.image %}{% set ns.images = ns.images + [produit.image] %}{% endif %}
@@ -828,11 +893,19 @@
         <article class="product">
             <span class="promo-label">TOP VENTE</span>
             <div class="product-image" data-images='{{ ns.images|tojson|forceescape }}'
+                 data-images360='{{ images_360_produit|tojson|forceescape }}'
                  data-video="{{ produit.video|default('',true)|e }}" onclick="ouvrirGalerie(this)">
                 {% if produit.image %}
                     <img src="{{ url_for('static', filename='images/' ~ produit.image) }}" alt="{{ produit.nom }}" loading="lazy">
                 {% else %}
                     <img src="https://placehold.co/500x500?text=RIO+STORE" alt="Image indisponible">
+                {% endif %}
+                {% if images_360_produit %}
+                    <button type="button"
+                            class="badge-360"
+                            onclick="ouvrirGalerie360(event, this.parentElement)"
+                            title="Voir le produit à 360°"
+                            aria-label="Voir le produit à 360°">↻ 360°</button>
                 {% endif %}
                 {% if ns.images|length > 1 or produit.video %}<span class="gallery-hint">⌕ Voir les photos</span>{% endif %}
             </div>
@@ -1525,20 +1598,43 @@ function preparerCommande() {
     return true;
 }
 
-/* GALERIE PHOTOS ET VIDÉOS */
+/* GALERIE PHOTOS, VUE 360° ET VIDÉOS */
 
 let galerieMedias = [];
 let galerieIndex = 0;
+let rotation360Timer = null;
 
-function ouvrirGalerie(element) {
+function arreterAutoRotation360() {
+    if (rotation360Timer !== null) {
+        clearInterval(rotation360Timer);
+        rotation360Timer = null;
+    }
+}
+
+function ouvrirGalerie360(event, element) {
+    event.stopPropagation();
+    ouvrirGalerie(element, true);
+}
+
+function ouvrirGalerie(element, ouvrirSur360 = false) {
     try {
         const photos = JSON.parse(element.dataset.images || "[]");
+        const photos360 = JSON.parse(element.dataset.images360 || "[]");
         const video = element.dataset.video || "";
 
         galerieMedias = photos.map(photo => ({
             type: "image",
             src: "/static/images/" + encodeURIComponent(photo)
         }));
+
+        let index360 = -1;
+        if (Array.isArray(photos360) && photos360.length > 0) {
+            index360 = galerieMedias.length;
+            galerieMedias.push({
+                type: "360",
+                frames: photos360.map(photo => "/static/images/360/" + encodeURIComponent(photo))
+            });
+        }
 
         if (video) {
             galerieMedias.push({
@@ -1549,7 +1645,7 @@ function ouvrirGalerie(element) {
 
         if (galerieMedias.length === 0) return;
 
-        galerieIndex = 0;
+        galerieIndex = (ouvrirSur360 && index360 !== -1) ? index360 : 0;
         document.getElementById("gallery-modal").classList.add("active");
         document.body.style.overflow = "hidden";
         afficherMedia();
@@ -1560,7 +1656,148 @@ function ouvrirGalerie(element) {
     }
 }
 
+function afficherVisionneuse360(affichage, frames) {
+    arreterAutoRotation360();
+
+    const conteneur = document.createElement("div");
+    conteneur.className = "viewer-360";
+
+    const scene = document.createElement("div");
+    scene.className = "viewer-360-stage";
+
+    const image = document.createElement("img");
+    image.src = frames[0];
+    image.alt = "Vue 360° du produit";
+    image.draggable = false;
+    scene.appendChild(image);
+
+    const controles = document.createElement("div");
+    controles.className = "viewer-360-controls";
+
+    const boutonAuto = document.createElement("button");
+    boutonAuto.type = "button";
+    boutonAuto.className = "viewer-360-toggle";
+
+    const curseur = document.createElement("input");
+    curseur.type = "range";
+    curseur.className = "viewer-360-slider";
+    curseur.min = "0";
+    curseur.max = String(Math.max(0, frames.length - 1));
+    curseur.value = "0";
+    curseur.setAttribute("aria-label", "Angle de rotation 360°");
+
+    const texteAngle = document.createElement("span");
+    texteAngle.className = "viewer-360-angle";
+    texteAngle.textContent = "0°";
+
+    const indication = document.createElement("span");
+    indication.className = "viewer-360-hint";
+    indication.textContent = "Glissez ↔";
+
+    controles.append(boutonAuto, curseur, texteAngle, indication);
+    conteneur.append(scene, controles);
+    affichage.replaceChildren(conteneur);
+
+    // Préchargement des frames uniquement à l'ouverture de la vue 360°
+    frames.forEach(src => {
+        const imgPreload = new Image();
+        imgPreload.src = src;
+    });
+
+    let frameCourante = 0;
+    const total = frames.length;
+    let enGlissement = false;
+    let departX = 0;
+
+    function definirFrame(index) {
+        if (total === 0) return;
+        frameCourante = ((index % total) + total) % total;
+        image.src = frames[frameCourante];
+        curseur.value = String(frameCourante);
+        texteAngle.textContent = Math.round((frameCourante / total) * 360) + "°";
+    }
+
+    function actualiserBoutonAuto() {
+        const actif = rotation360Timer !== null;
+        boutonAuto.textContent = actif ? "⏸ Pause" : "↻ Auto";
+        boutonAuto.setAttribute("aria-pressed", actif ? "true" : "false");
+    }
+
+    function demarrerAuto() {
+        arreterAutoRotation360();
+        if (total <= 1) {
+            actualiserBoutonAuto();
+            return;
+        }
+        const delaiMs = Math.max(70, Math.min(180, Math.round(3000 / total)));
+        rotation360Timer = setInterval(() => {
+            definirFrame(frameCourante + 1);
+        }, delaiMs);
+        actualiserBoutonAuto();
+    }
+
+    function stopperAuto() {
+        arreterAutoRotation360();
+        actualiserBoutonAuto();
+    }
+
+    boutonAuto.addEventListener("click", () => {
+        if (rotation360Timer !== null) {
+            stopperAuto();
+        } else {
+            demarrerAuto();
+        }
+    });
+
+    curseur.addEventListener("input", () => {
+        stopperAuto();
+        definirFrame(Number(curseur.value));
+    });
+
+    scene.addEventListener("pointerdown", e => {
+        if (total <= 1) return;
+        enGlissement = true;
+        departX = e.clientX;
+        scene.classList.add("is-dragging");
+        stopperAuto();
+        if (scene.setPointerCapture) {
+            try { scene.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+    });
+
+    scene.addEventListener("pointermove", e => {
+        if (!enGlissement) return;
+        const largeur = scene.clientWidth || 320;
+        const seuil = Math.max(6, Math.round(largeur / Math.max(total, 12)));
+        const deltaX = e.clientX - departX;
+        if (Math.abs(deltaX) >= seuil) {
+            const pas = Math.trunc(deltaX / seuil);
+            departX += pas * seuil;
+            definirFrame(frameCourante + pas);
+        }
+    });
+
+    function finGlissement() {
+        enGlissement = false;
+        scene.classList.remove("is-dragging");
+    }
+
+    scene.addEventListener("pointerup", finGlissement);
+    scene.addEventListener("pointercancel", finGlissement);
+
+    if (total > 1) {
+        demarrerAuto();
+    } else {
+        boutonAuto.style.display = "none";
+        curseur.style.display = "none";
+        indication.textContent = "1 vue disponible";
+        actualiserBoutonAuto();
+    }
+}
+
 function afficherMedia() {
+    arreterAutoRotation360();
+
     const affichage = document.getElementById("gallery-display");
     const compteur = document.getElementById("gallery-counter");
     const miniatures = document.getElementById("gallery-thumbnails");
@@ -1573,6 +1810,8 @@ function afficherMedia() {
         image.src = media.src;
         image.alt = "Photo du produit";
         affichage.replaceChildren(image);
+    } else if (media.type === "360") {
+        afficherVisionneuse360(affichage, media.frames);
     } else {
         const video = document.createElement("video");
         video.controls = true;
@@ -1595,6 +1834,17 @@ function afficherMedia() {
                         onclick="allerMedia(${index})"
                         aria-label="Afficher la photo ${index + 1}">
                     <img src="${item.src}" alt="">
+                </button>
+            `;
+        }
+
+        if (item.type === "360") {
+            return `
+                <button type="button"
+                        class="${index === galerieIndex ? "active" : ""}"
+                        onclick="allerMedia(${index})"
+                        aria-label="Afficher la vue 360°">
+                    <span>↻ 360°</span>
                 </button>
             `;
         }
@@ -1623,6 +1873,7 @@ function allerMedia(index) {
 }
 
 function fermerGalerie() {
+    arreterAutoRotation360();
     document.getElementById("gallery-modal").classList.remove("active");
     document.getElementById("gallery-display").innerHTML = "";
     document.body.style.overflow = "";

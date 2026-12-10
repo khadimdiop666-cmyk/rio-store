@@ -28,10 +28,14 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE = os.path.join(BASE_DIR, "rio_store.db")
 
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "static", "images")
+UPLOAD_360_FOLDER = os.path.join(BASE_DIR, "static", "images", "360")
 VIDEO_UPLOAD_FOLDER = os.path.join(BASE_DIR, "static", "videos")
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+os.makedirs(UPLOAD_360_FOLDER, exist_ok=True)
 os.makedirs(VIDEO_UPLOAD_FOLDER, exist_ok=True)
+
+MAX_IMAGES_360 = 72
 
 NUMERO_WHATSAPP = "221767449860"
 NUMERO_PAIEMENT = "221767449860"
@@ -70,6 +74,7 @@ def initialiser_db():
             prix REAL NOT NULL,
             image TEXT,
             images TEXT DEFAULT '[]',
+            images_360 TEXT DEFAULT '[]',
             video TEXT,
             quantite INTEGER DEFAULT 0,
             promotion REAL DEFAULT 0,
@@ -122,6 +127,7 @@ def initialiser_db():
 
     anciennes_colonnes_produits = [
         ("images", "TEXT DEFAULT '[]'"),
+        ("images_360", "TEXT DEFAULT '[]'"),
         ("video", "TEXT"),
         ("ventes", "INTEGER DEFAULT 0"),
         ("date_creation", "TEXT"),
@@ -234,6 +240,43 @@ def enregistrer_images(fichiers):
             chemins.append(nom)
 
     return chemins
+
+
+def _cle_tri_naturel(nom_fichier):
+    return [
+        int(morceau) if morceau.isdigit() else morceau.lower()
+        for morceau in re.split(r"(\d+)", str(nom_fichier or ""))
+    ]
+
+
+def enregistrer_images_360(fichiers):
+    fichiers_valides = [
+        fichier for fichier in fichiers
+        if fichier and fichier.filename and fichier_autorise(fichier.filename)
+    ]
+    fichiers_valides.sort(key=lambda f: _cle_tri_naturel(f.filename))
+
+    chemins = []
+    for index, fichier in enumerate(fichiers_valides[:MAX_IMAGES_360]):
+        extension = fichier.filename.rsplit(".", 1)[1].lower()
+        nom = secure_filename(f"{index:02d}_{uuid.uuid4().hex}.{extension}")
+        fichier.save(os.path.join(UPLOAD_360_FOLDER, nom))
+        chemins.append(nom)
+
+    return chemins
+
+
+def supprimer_fichiers_360(noms_fichiers):
+    for nom in noms_fichiers or []:
+        nom_sur = os.path.basename(str(nom or ""))
+        if not nom_sur:
+            continue
+        chemin = os.path.join(UPLOAD_360_FOLDER, nom_sur)
+        if os.path.isfile(chemin):
+            try:
+                os.remove(chemin)
+            except OSError:
+                pass
 
 
 def enregistrer_video(fichier):
@@ -624,19 +667,21 @@ def ajouter_produit():
 
     images = enregistrer_images(request.files.getlist("images"))
     image = images[0] if images else ""
+    images_360 = enregistrer_images_360(request.files.getlist("images_360"))
     video = enregistrer_video(request.files.get("video"))
 
     db = connexion_db()
 
     db.execute("""
         INSERT INTO produits (
-            nom, categorie, prix, image, images, video,
+            nom, categorie, prix, image, images, images_360, video,
             quantite, promotion, date_debut, date_fin, actif,
             description, tailles, couleurs
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)
     """, (
-        nom, categorie, prix, image, json.dumps(images), video,
+        nom, categorie, prix, image, json.dumps(images),
+        json.dumps(images_360), video,
         quantite, promotion,
         request.form.get("date_debut") or None,
         request.form.get("date_fin") or None,
@@ -685,6 +730,19 @@ def modifier_produit(produit_id):
 
     image = images[0] if images else produit["image"]
 
+    images_360 = lire_options(produit["images_360"])
+    nouvelles_images_360 = enregistrer_images_360(
+        request.files.getlist("images_360")
+    )
+    supprimer_360 = request.form.get("supprimer_images_360") == "1"
+
+    if nouvelles_images_360:
+        supprimer_fichiers_360(images_360)
+        images_360 = nouvelles_images_360
+    elif supprimer_360 and images_360:
+        supprimer_fichiers_360(images_360)
+        images_360 = []
+
     description = request.form.get(
         "description", produit["description"] or ""
     ).strip()
@@ -703,14 +761,14 @@ def modifier_produit(produit_id):
     db.execute("""
         UPDATE produits SET
         nom = ?, categorie = ?, prix = ?, image = ?,
-        images = ?, video = ?, quantite = ?, promotion = ?,
+        images = ?, images_360 = ?, video = ?, quantite = ?, promotion = ?,
         date_debut = ?, date_fin = ?, actif = ?, description = ?,
         tailles = ?, couleurs = ?
         WHERE id = ?
     """, (
         request.form.get("nom", produit["nom"]),
         request.form.get("categorie", produit["categorie"]),
-        prix, image, json.dumps(images), video,
+        prix, image, json.dumps(images), json.dumps(images_360), video,
         quantite, promotion,
         request.form.get("date_debut") or None,
         request.form.get("date_fin") or None,
@@ -735,6 +793,10 @@ def modifier_produit(produit_id):
 @app.route("/supprimer-produit/<int:produit_id>", methods=["POST"])
 @admin_requis
 def supprimer_produit(produit_id):
+    produit = obtenir_produit(produit_id)
+    if produit:
+        supprimer_fichiers_360(lire_options(produit["images_360"]))
+
     db = connexion_db()
 
     # Les anciens avis restent conservés dans l'administration,
@@ -1326,8 +1388,7 @@ def supprimer_avis(avis_id):
 @app.route("/stocks")
 @admin_requis
 def stocks():
-    db = connexion_db()
-
+    db = connexion_db() 
     produits = db.execute("""
         SELECT * FROM produits
         ORDER BY quantite ASC

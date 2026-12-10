@@ -129,6 +129,21 @@ input, select, textarea {
     font-size: 14px;
 }
 
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: normal;
+    margin: 6px 0 12px;
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
 textarea {
     min-height: 90px;
     resize: vertical;
@@ -563,6 +578,15 @@ footer strong {
             </div>
 
             <div>
+                <label>Photos vue 360° (optionnel)</label>
+                <input type="file" name="images_360"
+                       accept="image/*" multiple>
+                <small class="help">
+                    Sélectionne 12 à 36 photos prises tout autour du produit dans l'ordre (ex : 01.jpg, 02.jpg...).
+                </small>
+            </div>
+
+            <div>
                 <label>Début promotion</label>
                 <input type="date" name="date_debut">
             </div>
@@ -737,6 +761,22 @@ footer strong {
                                 <source src="{{ url_for('static', filename='videos/' ~ p.video) }}">
                                 Ton navigateur ne peut pas lire cette vidéo.
                             </video>
+                            {% endif %}
+
+                            {% set images_360_produit = p.images_360|json_list %}
+                            <label>Vue 360° (remplacer les angles)</label>
+                            <input type="file" name="images_360"
+                                   accept="image/*" multiple>
+                            <small class="help">
+                                Laisse vide pour conserver la vue 360° actuelle, ou sélectionne de nouvelles photos dans l'ordre.
+                            </small>
+
+                            {% if images_360_produit %}
+                            <p><strong>Vue 360° actuelle :</strong> {{ images_360_produit|length }} angle(s)</p>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="supprimer_images_360" value="1">
+                                Supprimer la vue 360° actuelle
+                            </label>
                             {% endif %}
 
                             <label>Visibilité</label>
