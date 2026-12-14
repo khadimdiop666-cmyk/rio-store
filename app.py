@@ -1,4 +1,3 @@
-
 from flask import (
     Flask, render_template, request, redirect,
     url_for, flash, session, jsonify
@@ -39,6 +38,11 @@ MAX_IMAGES_360 = 72
 
 NUMERO_WHATSAPP = "221767449860"
 NUMERO_PAIEMENT = "221767449860"
+
+INSTAGRAM_USER = "osario__osario"
+SNAPCHAT_USER = "osario401"
+INSTAGRAM_URL = f"https://www.instagram.com/{INSTAGRAM_USER}/"
+SNAPCHAT_URL = f"https://www.snapchat.com/add/{SNAPCHAT_USER}"
 
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "rio2026")
 
@@ -489,7 +493,11 @@ def accueil():
         avis_par_produit=avis_par_produit,
         numero_whatsapp=NUMERO_WHATSAPP,
         numero_paiement=NUMERO_PAIEMENT,
-        moyens_paiement=MOYENS_PAIEMENT
+        moyens_paiement=MOYENS_PAIEMENT,
+        instagram_user=INSTAGRAM_USER,
+        snapchat_user=SNAPCHAT_USER,
+        instagram_url=INSTAGRAM_URL,
+        snapchat_url=SNAPCHAT_URL
     )
 
 

@@ -176,7 +176,6 @@
         }
 
         /* AVIS DIRECTEMENT SOUS CHAQUE PRODUIT */
-
         .product-reviews {
             margin-top: 16px;
             padding-top: 14px;
@@ -351,9 +350,34 @@
         .review-card p { font-size: 12px; line-height: 1.7; color: #666; }
         .empty-message { color: #777; text-align: center; padding: 20px; font-size: 13px; }
 
-        footer { background: #111; color: white; text-align: center; padding: 35px 15px; }
+        /* PIED DE PAGE & LOGOS OFFICIELS SVG */
+        footer { background: #111; color: white; text-align: center; padding: 40px 15px; }
         footer h2 { color: #d6ad60; font-family: 'Playfair Display',serif; margin-bottom: 10px; }
         footer p { color: #bbb; font-size: 11px; line-height: 2; }
+        .social-links {
+            display: flex; justify-content: center; align-items: center;
+            gap: 14px; flex-wrap: wrap; margin: 18px 0;
+        }
+        .social-link {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 10px 18px; border: 1px solid #d6ad60; border-radius: 6px;
+            background: rgba(255, 255, 255, 0.03);
+            color: #d6ad60; font-size: 11px; font-weight: 700;
+            letter-spacing: 0.5px; transition: all .3s ease;
+        }
+        .social-link svg {
+            width: 20px; height: 20px; flex-shrink: 0;
+            transition: transform .3s ease;
+        }
+        .social-link:hover {
+            background: #d6ad60; color: #111;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(214, 173, 96, 0.25);
+        }
+        .social-link:hover svg {
+            transform: scale(1.08);
+        }
+
         .whatsapp-float {
             position: fixed; bottom: 20px; right: 20px; width: 55px; height: 55px;
             background: #25d366; color: white; border-radius: 50%;
@@ -494,6 +518,7 @@
             .product-review-form textarea { font-size: 10px; }
             .product-review-client { font-size: 10px; }
             .product-review-comment { font-size: 10px; }
+            .social-link { padding: 9px 14px; font-size: 10px; }
         }
     </style>
 </head>
@@ -1088,9 +1113,39 @@
     <p>L'ÉLÉGANCE À VOTRE PORTÉE</p>
     <p>Mode • Chaussures • Accessoires</p>
 
+    <div class="social-links">
+        <!-- VRAI LOGO OFFICIEL INSTAGRAM EN SVG VECTORIEL -->
+        <a class="social-link" href="{{ instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram RIO STORE">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <defs>
+                    <radialGradient id="ig-grad-rio" cx="30%" cy="107%" r="150%">
+                        <stop offset="0%" stop-color="#fdf497"/>
+                        <stop offset="5%" stop-color="#fdf497"/>
+                        <stop offset="45%" stop-color="#fd5949"/>
+                        <stop offset="60%" stop-color="#d6249f"/>
+                        <stop offset="90%" stop-color="#285AEB"/>
+                    </radialGradient>
+                </defs>
+                <rect width="24" height="24" rx="6" fill="url(#ig-grad-rio)"/>
+                <path fill="#ffffff" d="M12 6.865a5.135 5.135 0 1 0 0 10.27 5.135 5.135 0 0 0 0-10.27zm0 8.468a3.333 3.333 0 1 1 0-6.666 3.333 3.333 0 0 1 0 6.666zm6.538-8.671a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/>
+                <path fill="#ffffff" d="M16.5 3h-9A4.505 4.505 0 0 0 3 7.5v9A4.505 4.505 0 0 0 7.5 21h9a4.505 4.505 0 0 0 4.5-4.5v-9A4.505 4.505 0 0 0 16.5 3zm2.7 13.5a2.703 2.703 0 0 1-2.7 2.7h-9a2.703 2.703 0 0 1-2.7-2.7v-9a2.703 2.703 0 0 1 2.7-2.7h9a2.703 2.703 0 0 1 2.7 2.7v9z"/>
+            </svg>
+            <span>INSTAGRAM : @{{ instagram_user }}</span>
+        </a>
+
+        <!-- VRAI LOGO OFFICIEL SNAPCHAT EN SVG VECTORIEL -->
+        <a class="social-link" href="{{ snapchat_url }}" target="_blank" rel="noopener noreferrer" aria-label="Snapchat RIO STORE">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="6" fill="#FFFC00"/>
+                <path fill="#ffffff" stroke="#111111" stroke-width="1.35" stroke-linejoin="round" d="M12 4.4c-2.55 0-4.45 1.85-4.45 4.65 0 .65.12 1.32.24 1.84-.24.13-.52.17-.78.1-.35-.09-.68.08-.77.42-.08.31.11.63.42.75.46.18.95.38 1.15.65.14.2.08.47-.14.84-.62 1.04-1.65 1.82-2.88 2.13-.26.07-.42.31-.38.57.05.33.36.57.88.68.42.09.85.17 1.13.34.2.12.28.36.37.65.1.33.33.52.71.52.34 0 .74-.1 1.24-.1.56 0 1.11.15 1.78.52.53.29 1.07.44 1.61.44s1.08-.15 1.61-.44c.67-.37 1.22-.52 1.78-.52.5 0 .9.1 1.24.1.38 0 .61-.19.71-.52.09-.29.17-.53.37-.65.28-.17.71-.25 1.13-.34.52-.11.83-.35.88-.68.04-.26-.12-.5-.38-.57-1.23-.31-2.26-1.09-2.88-2.13-.22-.37-.28-.64-.14-.84.2-.27.69-.47 1.15-.65.31-.12.5-.44.42-.75-.09-.34-.42-.51-.77-.42-.26.07-.54.03-.78-.1.12-.52.24-1.19.24-1.84C16.45 6.25 14.55 4.4 12 4.4z"/>
+            </svg>
+            <span>SNAPCHAT : @{{ snapchat_user }}</span>
+        </a>
+    </div>
+
     <p>
         WhatsApp :
-        <a href="https://wa.me/221767449860">
+        <a href="https://wa.me/{{ numero_whatsapp }}">
             +221 76 744 98 60
         </a>
     </p>
@@ -1698,7 +1753,6 @@ function afficherVisionneuse360(affichage, frames) {
     conteneur.append(scene, controles);
     affichage.replaceChildren(conteneur);
 
-    // Préchargement des frames uniquement à l'ouverture de la vue 360°
     frames.forEach(src => {
         const imgPreload = new Image();
         imgPreload.src = src;
