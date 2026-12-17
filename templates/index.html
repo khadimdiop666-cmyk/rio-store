@@ -627,7 +627,17 @@
             {% endif %}
         {% endfor %}
 
-        <article class="product" data-nom="{{ produit.nom|lower }}" data-category="{{ produit.categorie }}" data-id="{{ produit.id }}">
+        <article class="product"
+                 data-nom="{{ produit.nom|lower }}"
+                 data-category="{{ produit.categorie }}"
+                 data-id="{{ produit.id }}"
+                 data-product-id="{{ produit.id }}"
+                 data-product-nom="{{ produit.nom|e }}"
+                 data-product-prix="{{ prix_final|int }}"
+                 data-product-stock="{{ produit.quantite }}"
+                 data-product-tailles='{{ tailles_produit|tojson|forceescape }}'
+                 data-product-couleurs='{{ couleurs_produit|tojson|forceescape }}'
+                 data-product-image="{{ url_for('static', filename='images/' ~ produit.image) if produit.image else 'https://placehold.co/500x500?text=RIO+STORE' }}">
             {% if produit.promotion and produit.promotion > 0 %}
                 <span class="promo-label">-{{ produit.promotion }}%</span>
             {% endif %}
@@ -687,27 +697,15 @@
 
                 <div class="product-buttons">
                     {% if produit.quantite > 0 %}
-                        <button class="add-button" onclick='preparerAjoutProduit(
-                            {{ produit.id }},
-                            {{ produit.nom|tojson }},
-                            {{ prix_final|int }},
-                            {{ produit.quantite }},
-                            {{ tailles_produit|tojson }},
-                            {{ couleurs_produit|tojson }}
-                        )'>AJOUTER AU PANIER</button>
+                        <button type="button" class="add-button" onclick="ajouterDepuisCarte(this)">AJOUTER AU PANIER</button>
                     {% else %}
-                        <button class="add-button" disabled>INDISPONIBLE</button>
+                        <button type="button" class="add-button" disabled>INDISPONIBLE</button>
                     {% endif %}
 
                     <button type="button"
                             class="favorite-button"
                             data-favorite-id="{{ produit.id }}"
-                            onclick='ajouterFavoris(
-                                {{ produit.id }},
-                                {{ produit.nom|tojson }},
-                                {{ prix_final|int }},
-                                {{ (url_for("static", filename="images/" ~ produit.image) if produit.image else "https://placehold.co/500x500?text=RIO+STORE")|tojson }}
-                            )'
+                            onclick="favoriDepuisCarte(this)"
                             title="Ajouter aux favoris"
                             aria-label="Ajouter aux favoris">♡</button>
                 </div>
@@ -803,7 +801,14 @@
             {% endif %}
         {% endfor %}
 
-        <article class="product">
+        <article class="product"
+                 data-product-id="{{ produit.id }}"
+                 data-product-nom="{{ produit.nom|e }}"
+                 data-product-prix="{{ prix_final|int }}"
+                 data-product-stock="{{ produit.quantite }}"
+                 data-product-tailles='{{ tailles_produit|tojson|forceescape }}'
+                 data-product-couleurs='{{ couleurs_produit|tojson|forceescape }}'
+                 data-product-image="{{ url_for('static', filename='images/' ~ produit.image) if produit.image else 'https://placehold.co/500x500?text=RIO+STORE' }}">
             {% if produit.promotion and produit.promotion > 0 %}
                 <span class="promo-label">-{{ produit.promotion }}%</span>
             {% endif %}
@@ -833,16 +838,12 @@
 
                 <div class="product-buttons">
                     {% if produit.quantite > 0 %}
-                        <button class="add-button" onclick='preparerAjoutProduit(
-                            {{ produit.id }},{{ produit.nom|tojson }},{{ prix_final|int }},
-                            {{ produit.quantite }},{{ tailles_produit|tojson }},{{ couleurs_produit|tojson }}
-                        )'>AJOUTER AU PANIER</button>
+                        <button type="button" class="add-button" onclick="ajouterDepuisCarte(this)">AJOUTER AU PANIER</button>
                     {% else %}
-                        <button class="add-button" disabled>INDISPONIBLE</button>
+                        <button type="button" class="add-button" disabled>INDISPONIBLE</button>
                     {% endif %}
                     <button type="button" class="favorite-button" data-favorite-id="{{ produit.id }}"
-                        onclick='ajouterFavoris({{ produit.id }},{{ produit.nom|tojson }},{{ prix_final|int }},
-                        {{ (url_for("static", filename="images/" ~ produit.image) if produit.image else "https://placehold.co/500x500?text=RIO+STORE")|tojson }})'
+                        onclick="favoriDepuisCarte(this)"
                         title="Ajouter aux favoris">♡</button>
                 </div>
 
@@ -915,7 +916,14 @@
             {% endif %}
         {% endfor %}
 
-        <article class="product">
+        <article class="product"
+                 data-product-id="{{ produit.id }}"
+                 data-product-nom="{{ produit.nom|e }}"
+                 data-product-prix="{{ prix_final|int }}"
+                 data-product-stock="{{ produit.quantite }}"
+                 data-product-tailles='{{ tailles_produit|tojson|forceescape }}'
+                 data-product-couleurs='{{ couleurs_produit|tojson|forceescape }}'
+                 data-product-image="{{ url_for('static', filename='images/' ~ produit.image) if produit.image else 'https://placehold.co/500x500?text=RIO+STORE' }}">
             <span class="promo-label">TOP VENTE</span>
             <div class="product-image" data-images='{{ ns.images|tojson|forceescape }}'
                  data-images360='{{ images_360_produit|tojson|forceescape }}'
@@ -942,16 +950,12 @@
 
                 <div class="product-buttons">
                     {% if produit.quantite > 0 %}
-                        <button class="add-button" onclick='preparerAjoutProduit(
-                            {{ produit.id }},{{ produit.nom|tojson }},{{ prix_final|int }},
-                            {{ produit.quantite }},{{ tailles_produit|tojson }},{{ couleurs_produit|tojson }}
-                        )'>AJOUTER AU PANIER</button>
+                        <button type="button" class="add-button" onclick="ajouterDepuisCarte(this)">AJOUTER AU PANIER</button>
                     {% else %}
-                        <button class="add-button" disabled>INDISPONIBLE</button>
+                        <button type="button" class="add-button" disabled>INDISPONIBLE</button>
                     {% endif %}
                     <button type="button" class="favorite-button" data-favorite-id="{{ produit.id }}"
-                        onclick='ajouterFavoris({{ produit.id }},{{ produit.nom|tojson }},{{ prix_final|int }},
-                        {{ (url_for("static", filename="images/" ~ produit.image) if produit.image else "https://placehold.co/500x500?text=RIO+STORE")|tojson }})'
+                        onclick="favoriDepuisCarte(this)"
                         title="Ajouter aux favoris">♡</button>
                 </div>
 
@@ -1245,6 +1249,37 @@ function sauvegarderFavoris() {
     localStorage.setItem("rioStoreFavoris", JSON.stringify(favoris));
     afficherFavoris();
     actualiserCoeursFavoris();
+}
+
+function ajouterDepuisCarte(bouton) {
+    const carte = bouton.closest(".product");
+    if (!carte) return;
+
+    let tailles = [];
+    let couleurs = [];
+    try { tailles = JSON.parse(carte.dataset.productTailles || "[]"); } catch (_) {}
+    try { couleurs = JSON.parse(carte.dataset.productCouleurs || "[]"); } catch (_) {}
+
+    preparerAjoutProduit(
+        carte.dataset.productId,
+        carte.dataset.productNom || "",
+        Number(carte.dataset.productPrix || 0),
+        Number(carte.dataset.productStock || 0),
+        tailles,
+        couleurs
+    );
+}
+
+function favoriDepuisCarte(bouton) {
+    const carte = bouton.closest(".product");
+    if (!carte) return;
+
+    ajouterFavoris(
+        carte.dataset.productId,
+        carte.dataset.productNom || "",
+        Number(carte.dataset.productPrix || 0),
+        carte.dataset.productImage || "https://placehold.co/500x500?text=RIO+STORE"
+    );
 }
 
 /* OPTIONS TAILLE ET COULEUR */
