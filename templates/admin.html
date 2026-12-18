@@ -1,1225 +1,2200 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Administration - RIO STORE</title>
+<meta name="theme-color" content="#111111">
+<title>Administration — RIO STORE</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
+:root {
+    --noir: #111111;
+    --noir-doux: #1b1b1b;
+    --or: #d6ad60;
+    --or-fonce: #a77b30;
+    --or-pale: #f8f2e4;
+    --fond: #f6f4ef;
+    --surface: #ffffff;
+    --bordure: #e9e4d9;
+    --texte: #1c1c1c;
+    --texte-doux: #6f6c64;
+    --vert: #197a47;
+    --vert-fond: #e6f6ed;
+    --ambre: #9a6d08;
+    --ambre-fond: #fdf4dc;
+    --rouge: #b42318;
+    --rouge-fond: #feeceb;
+    --bleu: #1d5d9b;
+    --bleu-fond: #eaf2fb;
+    --gris: #525866;
+    --gris-fond: #eef0f3;
+    --ombre: 0 6px 24px rgba(17, 17, 17, 0.05);
+    --ombre-hover: 0 12px 30px rgba(17, 17, 17, 0.09);
+    --sidebar-w: 256px;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f5f3ef;
-    color: #222;
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 100vh;
 }
 
 .rainbow {
-    height: 5px;
-    background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet, red);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    z-index: 1200;
+    background: linear-gradient(90deg, red, orange, yellow, #2ecc71, cyan, #3498db, violet, red);
     background-size: 300% 100%;
-    animation: rainbow 5s linear infinite;
+    animation: rainbow 6s linear infinite;
 }
 
 @keyframes rainbow {
     to { background-position: 300% 50%; }
 }
 
-header {
-    background: #171717;
-    color: white;
-    padding: 25px 5%;
+/* LAYOUT */
+.admin-shell {
+    display: flex;
+    min-height: 100vh;
+    padding-top: 4px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: var(--sidebar-w);
+    background: var(--noir);
+    color: #e6e2d8;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 4px;
+    left: 0;
+    bottom: 0;
+    z-index: 1050;
+    border-right: 1px solid rgba(214, 173, 96, 0.18);
+    transition: transform .28s ease;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    padding: 24px 22px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
 }
 
-header h1 {
-    color: #d6ad60;
-    letter-spacing: 3px;
+.sidebar-brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    letter-spacing: 2.5px;
+    color: var(--or);
+    line-height: 1.1;
 }
 
-header a {
-    color: #171717;
-    background: #d6ad60;
-    padding: 11px 18px;
-    text-decoration: none;
-    border-radius: 5px;
-    font-weight: bold;
-    display: inline-block;
-    margin: 3px;
-}
-
-.container {
-    width: 94%;
-    max-width: 1400px;
-    margin: 30px auto;
-}
-
-h2 {
-    margin-bottom: 20px;
-}
-
-h2 span {
-    color: #b88b3e;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin-bottom: 35px;
-}
-
-.stat {
-    background: white;
-    padding: 22px;
-    border-radius: 9px;
-    border-left: 4px solid #d6ad60;
-    box-shadow: 0 3px 12px #00000008;
-}
-
-.stat p {
-    color: #777;
-    font-size: 13px;
-}
-
-.stat h3 {
-    font-size: 25px;
-    margin-top: 10px;
-}
-
-.card {
-    background: white;
-    padding: 24px;
-    margin-bottom: 25px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px #00000008;
-}
-
-.chart-container {
-    position: relative;
-    width: 100%;
-    height: 350px;
-    margin-top: 20px;
-}
-
-.chart-description {
-    color: #777;
-    font-size: 13px;
-    margin-top: -10px;
-    margin-bottom: 15px;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    margin: 7px 0 13px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    font-size: 14px;
-}
-
-.checkbox-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: normal;
-    margin: 6px 0 12px;
-    cursor: pointer;
-}
-
-.checkbox-label input[type="checkbox"] {
-    width: auto;
-    margin: 0;
-}
-
-textarea {
-    min-height: 90px;
-    resize: vertical;
-}
-
-label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
+.sidebar-brand p {
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #9f9b90;
     margin-top: 5px;
 }
 
-.help {
-    display: block;
-    color: #777;
-    font-size: 12px;
-    margin-top: -8px;
-    margin-bottom: 12px;
+.sidebar-close {
+    display: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--or);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
 }
 
-button, .btn {
-    display: inline-block;
-    background: #171717;
-    color: white;
-    padding: 10px 15px;
+.sidebar-nav {
+    padding: 18px 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nav-section-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #77736a;
+    padding: 12px 12px 6px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    color: #d6d2c8;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background .2s, color .2s;
+}
+
+.nav-link svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    opacity: 0.8;
+}
+
+.nav-link:hover {
+    background: rgba(214, 173, 96, 0.12);
+    color: #ffffff;
+}
+
+.nav-link.active {
+    background: linear-gradient(90deg, rgba(214, 173, 96, 0.24), rgba(214, 173, 96, 0.08));
+    color: var(--or);
+    box-shadow: inset 3px 0 0 var(--or);
+}
+
+.nav-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.nav-badge.warn {
+    background: var(--or);
+    color: var(--noir);
+}
+
+.nav-badge.danger {
+    background: #d92d20;
+    color: #fff;
+}
+
+.sidebar-footer {
+    padding: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.sidebar-action.primary {
+    background: var(--or);
+    color: var(--noir);
+}
+
+.sidebar-action.primary:hover {
+    background: #f0ca7d;
+}
+
+.sidebar-action.outline {
+    border: 1px solid rgba(214, 173, 96, 0.45);
+    color: #e6e2d8;
+}
+
+.sidebar-action.outline:hover {
+    border-color: var(--or);
+    color: var(--or);
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1040;
+}
+
+.sidebar-backdrop.active {
+    display: block;
+}
+
+/* MAIN AREA */
+.main-area {
+    flex: 1;
+    margin-left: var(--sidebar-w);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* TOPBAR */
+.topbar {
+    position: sticky;
+    top: 4px;
+    z-index: 900;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--bordure);
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.menu-toggle {
+    display: none;
+    border: 1px solid var(--bordure);
+    background: white;
+    color: var(--noir);
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.topbar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--noir);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.topbar-sub {
+    font-size: 11px;
+    color: var(--texte-doux);
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+/* CONTENT */
+.content {
+    width: 100%;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 28px 32px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+section {
+    scroll-margin-top: 84px;
+}
+
+/* FLASH MESSAGES */
+.flash-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.flash-alert {
+    padding: 13px 16px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--or-pale);
+    color: #5e4413;
+    border: 1px solid #ead8b2;
+}
+
+.flash-alert.success {
+    background: var(--vert-fond);
+    color: var(--vert);
+    border-color: #bfe8d0;
+}
+
+.flash-alert.error {
+    background: var(--rouge-fond);
+    color: var(--rouge);
+    border-color: #f7c7c4;
+}
+
+.flash-alert button {
     border: none;
-    border-radius: 5px;
+    background: transparent;
+    color: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+/* KPI GRID */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--ombre);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ombre-hover);
+    border-color: #dccaa4;
+}
+
+.kpi-card.hero {
+    background: linear-gradient(135deg, #161616 0%, #24211b 100%);
+    color: white;
+    border-color: rgba(214, 173, 96, 0.55);
+}
+
+.kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.kpi-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--texte-doux);
+}
+
+.kpi-card.hero .kpi-label {
+    color: #d6ad60;
+}
+
+.kpi-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--or-pale);
+    color: var(--or-fonce);
+    flex-shrink: 0;
+}
+
+.kpi-card.hero .kpi-icon {
+    background: rgba(214, 173, 96, 0.16);
+    color: var(--or);
+}
+
+.kpi-icon.amber { background: var(--ambre-fond); color: var(--ambre); }
+.kpi-icon.green { background: var(--vert-fond); color: var(--vert); }
+.kpi-icon.red { background: var(--rouge-fond); color: var(--rouge); }
+.kpi-icon.blue { background: var(--bleu-fond); color: var(--bleu); }
+
+.kpi-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.kpi-value {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: var(--noir);
+}
+
+.kpi-card.hero .kpi-value {
+    color: #ffffff;
+}
+
+.kpi-foot {
+    font-size: 11px;
+    color: var(--texte-doux);
+}
+
+.kpi-card.hero .kpi-foot {
+    color: #bcb6a8;
+}
+
+/* PAYMENT SUMMARY STRIP */
+.payment-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.payment-stat {
+    background: var(--surface);
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    padding: 15px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--ombre);
+}
+
+.payment-stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--texte-doux);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.payment-stat-value {
+    font-size: 15px;
+    font-weight: 800;
+    margin-top: 3px;
+}
+
+.payment-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.payment-dot.paid { background: #1e9e5a; }
+.payment-dot.pending { background: #e6a817; }
+.payment-dot.refused { background: #d92d20; }
+
+/* CARDS */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--ombre);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f0ece3;
+}
+
+.card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: var(--noir);
+    line-height: 1.25;
+}
+
+.card-title span {
+    color: var(--or-fonce);
+}
+
+.card-subtitle {
+    font-size: 12px;
+    color: var(--texte-doux);
+    margin-top: 4px;
+}
+
+.card-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* CHART */
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 330px;
+}
+
+/* BUTTONS */
+.btn, button.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
     cursor: pointer;
     text-decoration: none;
-    font-size: 13px;
+    transition: all .18s ease;
+    background: var(--noir);
+    color: #fff;
+    white-space: nowrap;
 }
 
-button:hover, .btn:hover {
-    background: #d6ad60;
-    color: #171717;
+.btn:hover {
+    background: #2b2b2b;
+    transform: translateY(-1px);
 }
 
-.gold {
-    background: #d6ad60;
-    color: #171717;
-    font-weight: bold;
+.btn-gold {
+    background: var(--or);
+    color: var(--noir);
+    font-weight: 800;
 }
 
-.danger {
-    background: #c0392b;
+.btn-gold:hover {
+    background: #e3be76;
+    color: var(--noir);
+}
+
+.btn-outline {
+    background: white;
+    color: var(--noir);
+    border-color: var(--bordure);
+}
+
+.btn-outline:hover {
+    border-color: var(--or);
+    background: var(--or-pale);
+    color: var(--noir);
+}
+
+.btn-success {
+    background: var(--vert);
+    color: #fff;
+}
+
+.btn-success:hover { background: #14643a; }
+
+.btn-blue {
+    background: var(--bleu);
+    color: #fff;
+}
+
+.btn-blue:hover { background: #174c80; }
+
+.btn-gray {
+    background: var(--gris);
+    color: #fff;
+}
+
+.btn-gray:hover { background: #3f4450; }
+
+.btn-danger {
+    background: white;
+    color: var(--rouge);
+    border-color: #f3c4c0;
+}
+
+.btn-danger:hover {
+    background: var(--rouge);
     color: white;
+    border-color: var(--rouge);
 }
 
-.success {
-    background: #218c54;
-    color: white;
+.btn-sm {
+    padding: 6px 11px;
+    font-size: 11px;
 }
 
-.blue {
-    background: #2874a6;
-    color: white;
+/* INPUTS & FORMS */
+.form-section-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--or-fonce);
+    margin: 20px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--bordure);
 }
 
-.gray {
-    background: #777;
-    color: white;
+.form-section-title:first-child {
+    margin-top: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+}
+
+.form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field.full {
+    grid-column: 1 / -1;
+}
+
+.form-field label,
+label.field-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #34322d;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dbd6ca;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--texte);
+    background: #ffffff;
+    outline: none;
+    transition: border-color .18s, box-shadow .18s;
+}
+
+input[type="file"] {
+    padding: 8px 10px;
+    background: #faf8f4;
+    cursor: pointer;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--or);
+    box-shadow: 0 0 0 3px rgba(214, 173, 96, 0.18);
+}
+
+textarea {
+    min-height: 92px;
+    resize: vertical;
+}
+
+.help {
+    color: var(--texte-doux);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--rouge);
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--rouge);
+    margin: 0;
+}
+
+.form-submit-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f0ece3;
+}
+
+/* SEARCH & FILTER CHIPS */
+.search-input {
+    min-width: 210px;
+    max-width: 280px;
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+    background: #faf8f4 !important;
+}
+
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.filter-pill {
+    border: 1px solid var(--bordure);
+    background: white;
+    color: var(--texte-doux);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .18s;
+}
+
+.filter-pill:hover {
+    border-color: var(--or);
+    color: var(--noir);
+}
+
+.filter-pill.active {
+    background: var(--noir);
+    border-color: var(--noir);
+    color: var(--or);
+}
+
+/* TABLES */
+.table-container {
+    overflow-x: auto;
+    border: 1px solid #f0ece3;
+    border-radius: 10px;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 650px;
+    min-width: 720px;
+    background: white;
 }
 
 th, td {
-    padding: 13px;
-    border-bottom: 1px solid #eee;
+    padding: 13px 14px;
+    border-bottom: 1px solid #f1ede4;
     text-align: left;
-    font-size: 13px;
-    vertical-align: top;
+    font-size: 12px;
+    vertical-align: middle;
 }
 
 th {
-    background: #171717;
-    color: #d6ad60;
+    background: #faf8f4;
+    color: #5c574d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--bordure);
 }
 
-.table-container {
-    overflow-x: auto;
+tbody tr:hover {
+    background: #fcfaf5;
 }
 
-.product-image {
-    width: 55px;
-    height: 55px;
-    object-fit: contain;
-    background: #f5f3ef;
-    border-radius: 5px;
+tbody tr:last-child td {
+    border-bottom: none;
 }
 
-.badge {
-    display: inline-block;
-    padding: 5px 9px;
-    border-radius: 20px;
-    background: #eee;
-    font-size: 11px;
-    margin: 2px;
-}
-
-.low-stock {
-    color: #c0392b;
-    font-weight: bold;
-}
-
-.message {
-    background: #eee;
-    padding: 12px;
-    margin-bottom: 10px;
-    border-radius: 5px;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-}
-
-.inline-form {
+.product-cell {
     display: flex;
-    gap: 5px;
     align-items: center;
+    gap: 12px;
+    min-width: 190px;
 }
 
-.inline-form select {
-    min-width: 140px;
-    margin: 0;
+.product-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: #f5f2eb;
+    border: 1px solid #ece7db;
+    border-radius: 8px;
+    padding: 3px;
+    flex-shrink: 0;
 }
 
-.details-product {
-    min-width: 230px;
+.product-thumb.placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa393;
+    font-size: 10px;
+    font-weight: 700;
 }
 
-.details-product summary {
-    cursor: pointer;
-    color: #a77b32;
-    font-weight: bold;
-    margin-bottom: 10px;
+.product-name {
+    font-weight: 700;
+    color: var(--noir);
 }
 
-.order-details {
-    min-width: 220px;
-    line-height: 1.7;
+.product-meta {
+    font-size: 11px;
+    color: var(--texte-doux);
+    margin-top: 2px;
 }
 
-.order-item {
-    padding: 9px;
-    margin: 7px 0;
-    background: #f5f3ef;
-    border-radius: 5px;
+.price-cell {
+    font-weight: 800;
+    color: var(--or-fonce);
+    white-space: nowrap;
+}
+
+.row-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: nowrap;
+}
+
+/* EDIT PANEL ROW */
+.edit-panel-row {
+    background: #faf8f3 !important;
+}
+
+.edit-panel-row td {
+    padding: 20px 22px;
+    border-bottom: 2px solid var(--or);
+}
+
+.edit-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 12px;
+}
+
+.edit-panel-header strong {
+    font-size: 13px;
+    color: var(--noir);
 }
 
 .video-preview {
     display: block;
     width: 100%;
-    max-width: 320px;
-    margin: 10px 0;
+    max-width: 300px;
+    margin-top: 8px;
     border-radius: 8px;
     background: #111;
 }
 
-/* AVIS CLIENTS */
+/* PILLS / BADGES */
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
 
+.pill-gold { background: var(--or-pale); color: #8c641e; }
+.pill-green { background: var(--vert-fond); color: var(--vert); }
+.pill-amber { background: var(--ambre-fond); color: var(--ambre); }
+.pill-red { background: var(--rouge-fond); color: var(--rouge); }
+.pill-blue { background: var(--bleu-fond); color: var(--bleu); }
+.pill-gray { background: var(--gris-fond); color: var(--gris); }
+
+/* ORDERS */
+.order-details summary {
+    cursor: pointer;
+    color: var(--or-fonce);
+    font-weight: 700;
+    font-size: 11px;
+    list-style: none;
+}
+
+.order-details summary::-webkit-details-marker { display: none; }
+
+.order-item {
+    padding: 9px 11px;
+    margin-top: 7px;
+    background: #f8f6f0;
+    border: 1px solid #ede8dc;
+    border-radius: 7px;
+    font-size: 11px;
+    line-height: 1.55;
+    min-width: 200px;
+}
+
+.compact-form {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-width: 175px;
+}
+
+.compact-form select {
+    padding: 7px 9px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* STOCK ALERTS */
+.stock-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.stock-alert-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 9px;
+    background: #fff8f7;
+    border: 1px solid #f7d1ce;
+}
+
+.stock-alert-name {
+    font-weight: 700;
+    color: var(--noir);
+}
+
+.stock-ok {
+    padding: 16px;
+    border-radius: 9px;
+    background: var(--vert-fond);
+    color: var(--vert);
+    font-weight: 600;
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+/* REVIEWS */
 .review-stars {
-    color: #d6ad60;
-    font-size: 19px;
-    letter-spacing: 2px;
+    color: var(--or);
+    font-size: 15px;
+    letter-spacing: 1px;
     white-space: nowrap;
 }
 
 .review-comment {
-    min-width: 220px;
-    max-width: 350px;
-    line-height: 1.6;
+    min-width: 210px;
+    max-width: 340px;
+    line-height: 1.55;
+    color: #3f3d38;
     overflow-wrap: anywhere;
 }
 
-.review-date {
-    color: #777;
-    font-size: 12px;
-    margin-top: 6px;
+.review-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(84px, 1fr));
+    gap: 6px;
+    min-width: 180px;
 }
 
-.review-status {
-    display: inline-block;
-    padding: 6px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
+.review-actions-grid form {
+    margin: 0;
 }
 
-.status-published {
-    background: #d5f5e3;
-    color: #196f3d;
-}
-
-.status-pending {
-    background: #fcf3cf;
-    color: #9a7d0a;
-}
-
-.status-hidden {
-    background: #eaecee;
-    color: #566573;
-}
-
-.status-refused {
-    background: #fadbd8;
-    color: #922b21;
-}
-
-.review-actions {
-    min-width: 190px;
-}
-
-.review-actions form {
-    margin-bottom: 7px;
-}
-
-.review-actions button {
+.review-actions-grid .btn {
     width: 100%;
+    padding: 6px 8px;
+    font-size: 10px;
 }
 
-.review-delete {
-    border-top: 1px solid #eee;
-    padding-top: 8px;
-}
-
-.empty-message {
+.empty-cell {
     text-align: center;
-    padding: 25px;
-    color: #777;
+    padding: 28px 16px;
+    color: var(--texte-doux);
+    font-size: 12px;
 }
 
+.hidden {
+    display: none !important;
+}
+
+/* FOOTER */
 footer {
-    text-align: center;
-    padding: 25px;
-    background: #171717;
-    color: white;
-    line-height: 1.8;
+    margin-top: auto;
+    padding: 22px 32px;
+    border-top: 1px solid var(--bordure);
+    background: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--texte-doux);
 }
 
 footer strong {
-    color: #d6ad60;
-    letter-spacing: 2px;
+    font-family: 'Playfair Display', serif;
+    color: var(--or-fonce);
+    letter-spacing: 1.5px;
+    font-size: 13px;
 }
 
-@media(max-width: 800px) {
-    .stats {
-        grid-template-columns: repeat(2, 1fr);
+/* RESPONSIVE */
+@media (max-width: 1180px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .form-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media(max-width: 500px) {
-    .stats {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
+@media (max-width: 960px) {
+    .sidebar {
+        transform: translateX(-100%);
     }
-
-    .stat {
-        padding: 14px;
+    .sidebar.open {
+        transform: translateX(0);
     }
-
-    .stat h3 {
-        font-size: 19px;
+    .sidebar-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
-
-    .card {
-        padding: 15px;
+    .main-area {
+        margin-left: 0;
     }
-
-    .form-grid {
+    .menu-toggle {
+        display: inline-flex;
+    }
+    .topbar {
+        padding: 12px 18px;
+    }
+    .content {
+        padding: 20px 16px 40px;
+    }
+    .payment-strip {
         grid-template-columns: 1fr;
     }
+}
 
-    header {
-        flex-direction: column;
-        text-align: center;
+@media (max-width: 640px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
     }
-
+    .kpi-card {
+        padding: 15px;
+    }
+    .kpi-value {
+        font-size: 19px;
+    }
+    .card {
+        padding: 16px;
+    }
+    .form-grid,
+    .form-grid-3 {
+        grid-template-columns: 1fr;
+    }
+    .topbar-actions .btn-outline {
+        display: none;
+    }
+    .search-input {
+        min-width: 0;
+        width: 100%;
+        max-width: none;
+    }
     .chart-container {
-        height: 280px;
+        height: 260px;
+    }
+    footer {
+        padding: 18px 16px;
+        justify-content: center;
+        text-align: center;
     }
 }
 </style>
 </head>
 
 <body>
-
 <div class="rainbow"></div>
 
-<header>
-    <div>
-        <h1>RIO STORE</h1>
-        <p>ESPACE ADMINISTRATEUR</p>
-    </div>
+{% set avis_attente = avis | selectattr('statut', 'equalto', 'En attente') | list | length %}
 
-    <div>
-        <a href="/">VOIR LA BOUTIQUE</a>
-        <a href="/deconnexion">DÉCONNEXION</a>
-    </div>
-</header>
+<div class="admin-shell">
 
-<main class="container">
-
-{% with messages = get_flashed_messages(with_categories=true) %}
-{% for category, message in messages %}
-<div class="message">{{ message }}</div>
-{% endfor %}
-{% endwith %}
-
-<h2>TABLEAU DE <span>BORD</span></h2>
-
-<div class="stats">
-
-    <div class="stat">
-        <p>COMMANDES TOTALES</p>
-        <h3>{{ total_commandes }}</h3>
-    </div>
-
-    <div class="stat">
-        <p>EN ATTENTE</p>
-        <h3>{{ commandes_attente }}</h3>
-    </div>
-
-    <div class="stat">
-        <p>COMMANDES CONFIRMÉES</p>
-        <h3>{{ commandes_confirmees }}</h3>
-    </div>
-
-    <div class="stat">
-        <p>COMMANDES ANNULÉES</p>
-        <h3>{{ commandes_annulees }}</h3>
-    </div>
-
-    <div class="stat">
-        <p>CHIFFRE D'AFFAIRES</p>
-        <h3>{{ "%.0f"|format(chiffre_affaires) }} F</h3>
-    </div>
-
-    <div class="stat">
-        <p>PRODUITS</p>
-        <h3>{{ produits|length }}</h3>
-    </div>
-
-    <div class="stat">
-        <p>CLIENTS</p>
-        <h3>{{ clients|length }}</h3>
-    </div>
-
-    <div class="stat">
-        <p>STOCKS FAIBLES</p>
-        <h3>{{ stock_faible|length }}</h3>
-    </div>
-
-</div>
-
-<!-- GRAPHIQUE DU CHIFFRE D'AFFAIRES -->
-
-<div class="card">
-    <h2>ÉVOLUTION DU <span>CHIFFRE D'AFFAIRES</span></h2>
-
-    <p class="chart-description">
-        Suivi du chiffre d'affaires des 7 derniers jours, en FCFA.
-    </p>
-
-    <div class="chart-container">
-        <canvas id="graphiqueChiffreAffaires"></canvas>
-    </div>
-</div>
-
-<!-- AJOUTER PRODUIT -->
-
-<div class="card">
-    <h2>AJOUTER UN <span>PRODUIT</span></h2>
-
-    <form action="/ajouter-produit" method="POST"
-          enctype="multipart/form-data">
-
-        <div class="form-grid">
-
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigation administration">
+        <div class="sidebar-brand">
             <div>
-                <label>Nom du produit</label>
-                <input type="text" name="nom" required>
+                <h1>RIO STORE</h1>
+                <p>Espace Administrateur</p>
             </div>
-
-            <div>
-                <label>Catégorie</label>
-                <select name="categorie" required>
-                    <option value="Hommes">Hommes</option>
-                    <option value="Femmes">Femmes</option>
-                    <option value="Chaussures">Chaussures</option>
-                    <option value="Accessoires">Accessoires</option>
-                </select>
-            </div>
-
-            <div>
-                <label>Prix en FCFA</label>
-                <input type="number" name="prix" min="0" required>
-            </div>
-
-            <div>
-                <label>Quantité en stock</label>
-                <input type="number" name="quantite" min="0" required>
-            </div>
-
-            <div>
-                <label>Promotion (%)</label>
-                <input type="number" name="promotion"
-                       min="0" max="100" value="0">
-            </div>
-
-            <div>
-                <label>Photos (maximum 3)</label>
-                <input type="file" name="images"
-                       accept="image/*" multiple>
-                <small class="help">
-                    Tu peux sélectionner jusqu'à 3 photos pour ce produit.
-                </small>
-            </div>
-
-            <div>
-                <label>Vidéo du produit (1 maximum)</label>
-                <input type="file" name="video"
-                       accept="video/mp4,video/webm,video/ogg">
-                <small class="help">
-                    Formats acceptés : MP4, WebM ou OGG. Une seule vidéo par produit.
-                </small>
-            </div>
-
-            <div>
-                <label>Photos vue 360° (optionnel)</label>
-                <input type="file" name="images_360"
-                       accept="image/*" multiple>
-                <small class="help">
-                    Sélectionne 12 à 36 photos prises tout autour du produit dans l'ordre (ex : 01.jpg, 02.jpg...).
-                </small>
-            </div>
-
-            <div>
-                <label>Début promotion</label>
-                <input type="date" name="date_debut">
-            </div>
-
-            <div>
-                <label>Fin promotion</label>
-                <input type="date" name="date_fin">
-            </div>
-
-            <div>
-                <label>Tailles ou pointures disponibles</label>
-                <input type="text" name="tailles"
-                       placeholder="Exemple : S, M, L, XL, XXL">
-                <small class="help">
-                    Sépare les tailles par des virgules.
-                    Pour les chaussures : 38, 39, 40, 41...
-                </small>
-            </div>
-
-            <div>
-                <label>Couleurs disponibles</label>
-                <input type="text" name="couleurs"
-                       placeholder="Exemple : Noir, Blanc, Rouge">
-                <small class="help">
-                    Sépare les couleurs par des virgules.
-                </small>
-            </div>
-
+            <button type="button" class="sidebar-close" onclick="fermerSidebar()" aria-label="Fermer le menu">✕</button>
         </div>
 
-        <label>Description du produit</label>
-        <textarea name="description"
-                  placeholder="Décris le produit : matière, qualité, détails, style..."></textarea>
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Pilotage</div>
+            <a href="#dashboard" class="nav-link active" onclick="fermerSidebar()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                <span>Tableau de bord</span>
+            </a>
 
-        <button class="gold" type="submit">
-            + AJOUTER LE PRODUIT
-        </button>
-    </form>
-</div>
+            <div class="nav-section-label">Catalogue</div>
+            <a href="#ajouter-produit" class="nav-link" onclick="fermerSidebar()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                <span>Ajouter un produit</span>
+            </a>
+            <a href="#produits" class="nav-link" onclick="fermerSidebar()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <span>Produits</span>
+                <span class="nav-badge">{{ produits|length }}</span>
+            </a>
+            <a href="#stocks" class="nav-link" onclick="fermerSidebar()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+                <span>Alertes stock</span>
+                {% if stock_faible|length > 0 %}
+                <span class="nav-badge danger">{{ stock_faible|length }}</span>
+                {% endif %}
+            </a>
 
-<!-- GESTION DES PRODUITS -->
+            <div class="nav-section-label">Ventes &amp; Clients</div>
+            <a href="#commandes" class="nav-link" onclick="fermerSidebar()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+                <span>Commandes</span>
+                {% if commandes_attente > 0 %}
+                <span class="nav-badge warn">{{ commandes_attente }}</span>
+                {% else %}
+                <span class="nav-badge">{{ total_commandes }}</span>
+                {% endif %}
+            </a>
+            <a href="#clients" class="nav-link" onclick="fermerSidebar()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Clients</span>
+                <span class="nav-badge">{{ clients|length }}</span>
+            </a>
+            <a href="#avis" class="nav-link" onclick="fermerSidebar()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span>Avis clients</span>
+                {% if avis_attente > 0 %}
+                <span class="nav-badge warn">{{ avis_attente }}</span>
+                {% endif %}
+            </a>
+        </nav>
 
-<div class="card">
-    <h2>GESTION DES <span>PRODUITS</span></h2>
+        <div class="sidebar-footer">
+            <a href="/" class="sidebar-action primary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                VOIR LA BOUTIQUE
+            </a>
+            <a href="/stocks" class="sidebar-action outline">TOUS LES STOCKS</a>
+            <a href="/deconnexion" class="sidebar-action outline">DÉCONNEXION</a>
+        </div>
+    </aside>
 
-    <div class="table-container">
-    <table>
-        <thead>
-            <tr>
-                <th>Photo</th>
-                <th>Produit</th>
-                <th>Catégorie</th>
-                <th>Prix</th>
-                <th>Stock</th>
-                <th>Ventes</th>
-                <th>Modifier</th>
-                <th>Supprimer</th>
-            </tr>
-        </thead>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="fermerSidebar()"></div>
 
-        <tbody>
-        {% for p in produits %}
-            <tr>
-                <td>
-                    {% if p.image %}
-                    <img class="product-image"
-                         src="{{ url_for('static', filename='images/' ~ p.image) }}"
-                         alt="{{ p.nom }}">
-                    {% endif %}
-                </td>
+    <!-- MAIN -->
+    <div class="main-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" class="menu-toggle" onclick="ouvrirSidebar()" aria-label="Ouvrir le menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div>
+                    <div class="topbar-title">Tableau de bord</div>
+                    <div class="topbar-sub">Gestion complète de votre boutique RIO STORE</div>
+                </div>
+            </div>
 
-                <td>{{ p.nom }}</td>
-                <td>{{ p.categorie }}</td>
-                <td>{{ "%.0f"|format(p.prix) }} F</td>
+            <div class="topbar-actions">
+                <a href="/" class="btn btn-outline">Boutique</a>
+                <a href="#ajouter-produit" class="btn btn-gold">+ Nouveau produit</a>
+            </div>
+        </header>
 
-                <td>
-                    {% if p.quantite <= 5 %}
-                    <span class="low-stock">{{ p.quantite }}</span>
-                    {% else %}
-                    {{ p.quantite }}
-                    {% endif %}
-                </td>
+        <main class="content">
 
-                <td>{{ p.ventes }}</td>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="flash-stack" role="status" aria-live="polite">
+                    {% for category, message in messages %}
+                    <div class="flash-alert {{ category }}">
+                        <span>{{ message }}</span>
+                        <button type="button" onclick="this.parentElement.remove()" aria-label="Fermer">✕</button>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            {% endwith %}
 
-                <td>
-                    <details class="details-product">
-                        <summary class="btn">Modifier</summary>
-
-                        <form action="/modifier-produit/{{ p.id }}"
-                              method="POST"
-                              enctype="multipart/form-data">
-
-                            <label>Nom</label>
-                            <input name="nom"
-                                   value="{{ p.nom }}"
-                                   required>
-
-                            <label>Catégorie</label>
-                            <select name="categorie">
-                                <option value="Hommes"
-                                    {% if p.categorie == 'Hommes' %}selected{% endif %}>
-                                    Hommes
-                                </option>
-                                <option value="Femmes"
-                                    {% if p.categorie == 'Femmes' %}selected{% endif %}>
-                                    Femmes
-                                </option>
-                                <option value="Chaussures"
-                                    {% if p.categorie == 'Chaussures' %}selected{% endif %}>
-                                    Chaussures
-                                </option>
-                                <option value="Accessoires"
-                                    {% if p.categorie == 'Accessoires' %}selected{% endif %}>
-                                    Accessoires
-                                </option>
-                            </select>
-
-                            <label>Prix</label>
-                            <input type="number" name="prix"
-                                   value="{{ p.prix }}" min="0" required>
-
-                            <label>Stock</label>
-                            <input type="number" name="quantite"
-                                   value="{{ p.quantite }}" min="0" required>
-
-                            <label>Promotion (%)</label>
-                            <input type="number" name="promotion"
-                                   value="{{ p.promotion }}"
-                                   min="0" max="100">
-
-                            <label>Début promotion</label>
-                            <input type="date" name="date_debut"
-                                   value="{{ p.date_debut or '' }}">
-
-                            <label>Fin promotion</label>
-                            <input type="date" name="date_fin"
-                                   value="{{ p.date_fin or '' }}">
-
-                            <label>Tailles ou pointures</label>
-                            <input type="text" name="tailles"
-                                   value="{{ p.tailles|default('[]')|replace('[','')|replace(']','')|replace('"','') }}"
-                                   placeholder="S, M, L, XL, XXL">
-
-                            <label>Couleurs disponibles</label>
-                            <input type="text" name="couleurs"
-                                   value="{{ p.couleurs|default('[]')|replace('[','')|replace(']','')|replace('"','') }}"
-                                   placeholder="Noir, Blanc, Rouge">
-
-                            <label>Description</label>
-                            <textarea name="description"
-                                      placeholder="Description du produit">{{ p.description|default('') }}</textarea>
-
-                            <label>Ajouter des photos</label>
-                            <input type="file" name="images"
-                                   accept="image/*" multiple>
-                            <small class="help">
-                                Les nouvelles photos seront ajoutées aux anciennes,
-                                dans la limite de 3 photos au total.
-                            </small>
-
-                            <label>Remplacer la vidéo du produit</label>
-                            <input type="file" name="video"
-                                   accept="video/mp4,video/webm,video/ogg">
-                            <small class="help">
-                                Laisse ce champ vide pour conserver la vidéo actuelle.
-                            </small>
-
-                            {% if p.video %}
-                            <p><strong>Vidéo actuelle :</strong></p>
-                            <video class="video-preview" controls preload="metadata">
-                                <source src="{{ url_for('static', filename='videos/' ~ p.video) }}">
-                                Ton navigateur ne peut pas lire cette vidéo.
-                            </video>
-                            {% endif %}
-
-                            {% set images_360_produit = p.images_360|json_list %}
-                            <label>Vue 360° (remplacer les angles)</label>
-                            <input type="file" name="images_360"
-                                   accept="image/*" multiple>
-                            <small class="help">
-                                Laisse vide pour conserver la vue 360° actuelle, ou sélectionne de nouvelles photos dans l'ordre.
-                            </small>
-
-                            {% if images_360_produit %}
-                            <p><strong>Vue 360° actuelle :</strong> {{ images_360_produit|length }} angle(s)</p>
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="supprimer_images_360" value="1">
-                                Supprimer la vue 360° actuelle
-                            </label>
-                            {% endif %}
-
-                            <label>Visibilité</label>
-                            <select name="actif">
-                                <option value="1"
-                                    {% if p.actif %}selected{% endif %}>
-                                    Visible
-                                </option>
-                                <option value="0"
-                                    {% if not p.actif %}selected{% endif %}>
-                                    Masqué
-                                </option>
-                            </select>
-
-                            <button class="gold" type="submit">
-                                ENREGISTRER
-                            </button>
-                        </form>
-                    </details>
-                </td>
-
-                <td>
-                    <form action="/supprimer-produit/{{ p.id }}"
-                          method="POST"
-                          onsubmit="return confirm('Supprimer ce produit ?')">
-                        <button class="danger" type="submit">
-                            Supprimer
-                        </button>
-                    </form>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="8">Aucun produit pour le moment.</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-    </div>
-</div>
-
-<!-- GESTION DES COMMANDES -->
-
-<div class="card">
-    <h2>GESTION DES <span>COMMANDES</span></h2>
-
-    <div class="table-container">
-    <table>
-        <thead>
-            <tr>
-                <th>N°</th>
-                <th>Client</th>
-                <th>Téléphone</th>
-                <th>Adresse</th>
-                <th>Produits</th>
-                <th>Total</th>
-                <th>Date</th>
-                <th>Statut</th>
-            </tr>
-        </thead>
-
-        <tbody>
-        {% for c in commandes %}
-            <tr>
-                <td>#{{ c.id }}</td>
-                <td>{{ c.nom_client }}</td>
-                <td>{{ c.telephone }}</td>
-                <td>{{ c.adresse }}</td>
-
-                <td>
-                    <details class="order-details">
-                        <summary>Voir détails</summary>
-
-                        {% for article in c.produits|json_list %}
-                        <div class="order-item">
-                            <strong>{{ article.nom }}</strong><br>
-
-                            Quantité : {{ article.quantite }}<br>
-
-                            Prix : {{ "%.0f"|format(article.prix or 0) }} F<br>
-
-                            {% if article.taille %}
-                                Taille / pointure :
-                                <strong>{{ article.taille }}</strong><br>
-                            {% endif %}
-
-                            {% if article.couleur %}
-                                Couleur :
-                                <strong>{{ article.couleur }}</strong><br>
-                            {% endif %}
-
-                            Sous-total :
-                            {{ "%.0f"|format(article.sous_total or 0) }} F
+            <!-- KPIs & GRAPHIQUE -->
+            <section id="dashboard">
+                <div class="kpi-grid">
+                    <div class="kpi-card hero">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Chiffre d'affaires</span>
+                            <span class="kpi-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </span>
                         </div>
+                        <div class="kpi-value">{{ "{:,.0f}".format(chiffre_affaires).replace(",", " ") }} F</div>
+                        <div class="kpi-foot">Commandes confirmées, en préparation &amp; livrées</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Commandes totales</span>
+                            <span class="kpi-icon blue">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-value">{{ total_commandes }}</div>
+                        <div class="kpi-foot">Toutes périodes confondues</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">En attente</span>
+                            <span class="kpi-icon amber">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-value">{{ commandes_attente }}</div>
+                        <div class="kpi-foot">À vérifier et traiter</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Confirmées</span>
+                            <span class="kpi-icon green">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-value">{{ commandes_confirmees }}</div>
+                        <div class="kpi-foot">Validées ou livrées</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Annulées</span>
+                            <span class="kpi-icon red">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-value">{{ commandes_annulees }}</div>
+                        <div class="kpi-foot">Commandes non abouties</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Produits</span>
+                            <span class="kpi-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-value">{{ produits|length }}</div>
+                        <div class="kpi-foot">Articles dans le catalogue</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Clients</span>
+                            <span class="kpi-icon blue">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-value">{{ clients|length }}</div>
+                        <div class="kpi-foot">Acheteurs uniques</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Stocks faibles</span>
+                            <span class="kpi-icon {% if stock_faible|length > 0 %}red{% else %}green{% endif %}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-value">{{ stock_faible|length }}</div>
+                        <div class="kpi-foot">Produits avec ≤ 5 unités</div>
+                    </div>
+                </div>
+
+                <!-- RÉSUMÉ DES PAIEMENTS -->
+                <div class="payment-strip" style="margin-top:16px;">
+                    <div class="payment-stat">
+                        <div>
+                            <div class="payment-stat-label">Paiements reçus ({{ paiements_payes.nombre }})</div>
+                            <div class="payment-stat-value" style="color:var(--vert);">{{ "{:,.0f}".format(paiements_payes.montant or 0).replace(",", " ") }} FCFA</div>
+                        </div>
+                        <span class="payment-dot paid"></span>
+                    </div>
+                    <div class="payment-stat">
+                        <div>
+                            <div class="payment-stat-label">Paiements en attente ({{ paiements_attente.nombre }})</div>
+                            <div class="payment-stat-value" style="color:var(--ambre);">{{ "{:,.0f}".format(paiements_attente.montant or 0).replace(",", " ") }} FCFA</div>
+                        </div>
+                        <span class="payment-dot pending"></span>
+                    </div>
+                    <div class="payment-stat">
+                        <div>
+                            <div class="payment-stat-label">Paiements refusés</div>
+                            <div class="payment-stat-value" style="color:var(--rouge);">{{ paiements_refuses.nombre }} commande(s)</div>
+                        </div>
+                        <span class="payment-dot refused"></span>
+                    </div>
+                </div>
+
+                <!-- GRAPHIQUE -->
+                <div class="card" style="margin-top:20px;">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Évolution du <span>chiffre d'affaires</span></h2>
+                            <p class="card-subtitle">Suivi des 7 derniers jours, en FCFA</p>
+                        </div>
+                        <span class="pill pill-gold">7 derniers jours</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="graphiqueChiffreAffaires"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AJOUTER UN PRODUIT -->
+            <section id="ajouter-produit" class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Ajouter un <span>produit</span></h2>
+                        <p class="card-subtitle">Renseigne les informations, variantes et médias de l'article</p>
+                    </div>
+                </div>
+
+                <form action="/ajouter-produit" method="POST" enctype="multipart/form-data">
+                    <div class="form-section-title">Informations générales</div>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="add-nom">Nom du produit</label>
+                            <input id="add-nom" type="text" name="nom" placeholder="Ex : Nike Nocta Noir" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="add-categorie">Catégorie</label>
+                            <select id="add-categorie" name="categorie" required>
+                                <option value="Hommes">Hommes</option>
+                                <option value="Femmes">Femmes</option>
+                                <option value="Chaussures">Chaussures</option>
+                                <option value="Accessoires">Accessoires</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Tarification, stock &amp; promotion</div>
+                    <div class="form-grid-3">
+                        <div class="form-field">
+                            <label for="add-prix">Prix (FCFA)</label>
+                            <input id="add-prix" type="number" name="prix" min="0" placeholder="25000" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="add-quantite">Quantité en stock</label>
+                            <input id="add-quantite" type="number" name="quantite" min="0" placeholder="10" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="add-promo">Promotion (%)</label>
+                            <input id="add-promo" type="number" name="promotion" min="0" max="100" value="0">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="add-debut">Début promotion</label>
+                            <input id="add-debut" type="date" name="date_debut">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="add-fin">Fin promotion</label>
+                            <input id="add-fin" type="date" name="date_fin">
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Variantes disponibles</div>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="add-tailles">Tailles ou pointures</label>
+                            <input id="add-tailles" type="text" name="tailles" placeholder="Ex : S, M, L, XL ou 38, 39, 40">
+                            <span class="help">Sépare les valeurs par des virgules.</span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="add-couleurs">Couleurs disponibles</label>
+                            <input id="add-couleurs" type="text" name="couleurs" placeholder="Ex : Noir, Blanc, Rouge">
+                            <span class="help">Sépare les couleurs par des virgules.</span>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Médias (photos, vidéo &amp; vue 360°)</div>
+                    <div class="form-grid-3">
+                        <div class="form-field">
+                            <label for="add-images">Photos (max 3)</label>
+                            <input id="add-images" type="file" name="images" accept="image/*" multiple>
+                            <span class="help">Jusqu'à 3 photos du produit.</span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="add-video">Vidéo (max 1)</label>
+                            <input id="add-video" type="file" name="video" accept="video/mp4,video/webm,video/ogg">
+                            <span class="help">Formats : MP4, WebM ou OGG.</span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="add-360">Photos vue 360° (optionnel)</label>
+                            <input id="add-360" type="file" name="images_360" accept="image/*" multiple>
+                            <span class="help">12 à 36 photos dans l'ordre (01.jpg, 02.jpg...).</span>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Description</div>
+                    <div class="form-field">
+                        <label for="add-desc">Description du produit</label>
+                        <textarea id="add-desc" name="description" placeholder="Décris le produit : matière, qualité, coupe, détails, style..."></textarea>
+                    </div>
+
+                    <div class="form-submit-row">
+                        <button type="reset" class="btn btn-outline">Réinitialiser</button>
+                        <button type="submit" class="btn btn-gold">+ Ajouter le produit</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- GESTION DES PRODUITS -->
+            <section id="produits" class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Gestion des <span>produits</span></h2>
+                        <p class="card-subtitle">{{ produits|length }} article(s) enregistré(s) dans le catalogue</p>
+                    </div>
+                    <div class="card-tools">
+                        <input type="search" class="search-input" id="search-produits" placeholder="Rechercher un produit..." oninput="filtrerTable('table-produits', this.value)">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="table-produits">
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Catégorie</th>
+                                <th>Prix</th>
+                                <th>Stock</th>
+                                <th>Ventes</th>
+                                <th>Visibilité</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for p in produits %}
+                            {% set images_360_produit = p.images_360|json_list %}
+                            <tr class="data-row" data-search="{{ p.nom|lower }} {{ p.categorie|lower }}">
+                                <td>
+                                    <div class="product-cell">
+                                        {% if p.image %}
+                                        <img class="product-thumb"
+                                             src="{{ url_for('static', filename='images/' ~ p.image) }}"
+                                             alt="{{ p.nom }}">
+                                        {% else %}
+                                        <span class="product-thumb placeholder">N/A</span>
+                                        {% endif %}
+                                        <div>
+                                            <div class="product-name">{{ p.nom }}</div>
+                                            <div class="product-meta">
+                                                ID #{{ p.id }}
+                                                {% if p.promotion and p.promotion > 0 %}
+                                                    · <span style="color:var(--or-fonce);font-weight:700;">-{{ p.promotion|int }}%</span>
+                                                {% endif %}
+                                                {% if images_360_produit %}
+                                                    · 360° ({{ images_360_produit|length }})
+                                                {% endif %}
+                                                {% if p.video %}
+                                                    · Vidéo
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="pill pill-gold">{{ p.categorie }}</span></td>
+                                <td class="price-cell">{{ "{:,.0f}".format(p.prix).replace(",", " ") }} F</td>
+                                <td>
+                                    {% if p.quantite == 0 %}
+                                        <span class="pill pill-red">Rupture (0)</span>
+                                    {% elif p.quantite <= 5 %}
+                                        <span class="pill pill-amber">{{ p.quantite }} rest.</span>
+                                    {% else %}
+                                        <span class="pill pill-green">{{ p.quantite }}</span>
+                                    {% endif %}
+                                </td>
+                                <td><strong>{{ p.ventes }}</strong></td>
+                                <td>
+                                    {% if p.actif %}
+                                        <span class="pill pill-green">Visible</span>
+                                    {% else %}
+                                        <span class="pill pill-gray">Masqué</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="row-actions">
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="basculerEdition('{{ p.id }}')">Modifier</button>
+                                        <form action="/supprimer-produit/{{ p.id }}"
+                                              method="POST"
+                                              onsubmit="return confirm('Supprimer définitivement ce produit ?')">
+                                            <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr id="edit-row-{{ p.id }}" class="edit-panel-row hidden">
+                                <td colspan="7">
+                                    <div class="edit-panel-header">
+                                        <strong>Modifier : {{ p.nom }}</strong>
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="basculerEdition('{{ p.id }}')">✕ Fermer</button>
+                                    </div>
+
+                                    <form action="/modifier-produit/{{ p.id }}" method="POST" enctype="multipart/form-data">
+                                        <div class="form-grid-3">
+                                            <div class="form-field">
+                                                <label>Nom</label>
+                                                <input type="text" name="nom" value="{{ p.nom }}" required>
+                                            </div>
+
+                                            <div class="form-field">
+                                                <label>Catégorie</label>
+                                                <select name="categorie">
+                                                    <option value="Hommes" {% if p.categorie == 'Hommes' %}selected{% endif %}>Hommes</option>
+                                                    <option value="Femmes" {% if p.categorie == 'Femmes' %}selected{% endif %}>Femmes</option>
+                                                    <option value="Chaussures" {% if p.categorie == 'Chaussures' %}selected{% endif %}>Chaussures</option>
+                                                    <option value="Accessoires" {% if p.categorie == 'Accessoires' %}selected{% endif %}>Accessoires</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-field">
+                                                <label>Visibilité</label>
+                                                <select name="actif">
+                                                    <option value="1" {% if p.actif %}selected{% endif %}>Visible</option>
+                                                    <option value="0" {% if not p.actif %}selected{% endif %}>Masqué</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-field">
+                                                <label>Prix (FCFA)</label>
+                                                <input type="number" name="prix" value="{{ p.prix }}" min="0" required>
+                                            </div>
+
+                                            <div class="form-field">
+                                                <label>Stock</label>
+                                                <input type="number" name="quantite" value="{{ p.quantite }}" min="0" required>
+                                            </div>
+
+                                            <div class="form-field">
+                                                <label>Promotion (%)</label>
+                                                <input type="number" name="promotion" value="{{ p.promotion }}" min="0" max="100">
+                                            </div>
+
+                                            <div class="form-field">
+                                                <label>Début promotion</label>
+                                                <input type="date" name="date_debut" value="{{ p.date_debut or '' }}">
+                                            </div>
+
+                                            <div class="form-field">
+                                                <label>Fin promotion</label>
+                                                <input type="date" name="date_fin" value="{{ p.date_fin or '' }}">
+                                            </div>
+
+                                            <div class="form-field">
+                                                <label>Tailles ou pointures</label>
+                                                <input type="text" name="tailles"
+                                                       value="{{ p.tailles|default('[]')|replace('[','')|replace(']','')|replace('"','') }}"
+                                                       placeholder="S, M, L, XL, XXL">
+                                            </div>
+
+                                            <div class="form-field">
+                                                <label>Couleurs disponibles</label>
+                                                <input type="text" name="couleurs"
+                                                       value="{{ p.couleurs|default('[]')|replace('[','')|replace(']','')|replace('"','') }}"
+                                                       placeholder="Noir, Blanc, Rouge">
+                                            </div>
+
+                                            <div class="form-field">
+                                                <label>Ajouter des photos</label>
+                                                <input type="file" name="images" accept="image/*" multiple>
+                                                <span class="help">Max 3 photos au total.</span>
+                                            </div>
+
+                                            <div class="form-field">
+                                                <label>Remplacer la vidéo</label>
+                                                <input type="file" name="video" accept="video/mp4,video/webm,video/ogg">
+                                                <span class="help">Laisse vide pour conserver l'actuelle.</span>
+                                            </div>
+
+                                            <div class="form-field full">
+                                                <label>Vue 360° (remplacer les angles)</label>
+                                                <input type="file" name="images_360" accept="image/*" multiple>
+                                                <span class="help">
+                                                    Laisse vide pour conserver la vue 360° actuelle, ou sélectionne de nouvelles photos dans l'ordre.
+                                                </span>
+                                                {% if images_360_produit %}
+                                                <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px;">
+                                                    <span class="pill pill-blue">{{ images_360_produit|length }} angle(s) 360°</span>
+                                                    <label class="checkbox-label">
+                                                        <input type="checkbox" name="supprimer_images_360" value="1">
+                                                        Supprimer la vue 360° actuelle
+                                                    </label>
+                                                </div>
+                                                {% endif %}
+                                            </div>
+
+                                            {% if p.video %}
+                                            <div class="form-field full">
+                                                <label>Vidéo actuelle</label>
+                                                <video class="video-preview" controls preload="metadata">
+                                                    <source src="{{ url_for('static', filename='videos/' ~ p.video) }}">
+                                                </video>
+                                            </div>
+                                            {% endif %}
+
+                                            <div class="form-field full">
+                                                <label>Description</label>
+                                                <textarea name="description" placeholder="Description du produit">{{ p.description|default('') }}</textarea>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-submit-row">
+                                            <button type="button" class="btn btn-outline" onclick="basculerEdition('{{ p.id }}')">Annuler</button>
+                                            <button type="submit" class="btn btn-gold">Enregistrer les modifications</button>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
                         {% else %}
-                            <p>Aucun détail disponible.</p>
+                            <tr>
+                                <td colspan="7" class="empty-cell">Aucun produit pour le moment.</td>
+                            </tr>
                         {% endfor %}
-                    </details>
-                </td>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-                <td>{{ "%.0f"|format(c.total) }} F</td>
-                <td>{{ c.date_commande }}</td>
+            <!-- GESTION DES COMMANDES -->
+            <section id="commandes" class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Gestion des <span>commandes</span></h2>
+                        <p class="card-subtitle">Suivi des articles, paiements et statuts de livraison</p>
+                    </div>
+                    <div class="card-tools">
+                        <input type="search" class="search-input" placeholder="Client, tél ou #ID..." oninput="filtrerCommandes()">
+                    </div>
+                </div>
 
-                <td>
-                    <form class="inline-form"
-                          action="/modifier-statut-commande/{{ c.id }}"
-                          method="POST">
+                <div class="filter-pills" id="filtre-statut-commandes" style="margin-bottom:14px;">
+                    <button type="button" class="filter-pill active" data-statut="" onclick="choisirFiltreCommande(this)">Toutes ({{ total_commandes }})</button>
+                    <button type="button" class="filter-pill" data-statut="En attente" onclick="choisirFiltreCommande(this)">En attente</button>
+                    <button type="button" class="filter-pill" data-statut="Confirmée" onclick="choisirFiltreCommande(this)">Confirmée</button>
+                    <button type="button" class="filter-pill" data-statut="En préparation" onclick="choisirFiltreCommande(this)">En préparation</button>
+                    <button type="button" class="filter-pill" data-statut="Livrée" onclick="choisirFiltreCommande(this)">Livrée</button>
+                    <button type="button" class="filter-pill" data-statut="Annulée" onclick="choisirFiltreCommande(this)">Annulée</button>
+                </div>
 
-                        <select name="statut">
-                            {% for s in [
-                                'En attente',
-                                'Confirmée',
-                                'En préparation',
-                                'Livrée',
-                                'Annulée'
-                            ] %}
-                            <option value="{{ s }}"
-                                {% if c.statut == s %}selected{% endif %}>
-                                {{ s }}
-                            </option>
-                            {% endfor %}
-                        </select>
+                <div class="table-container">
+                    <table id="table-commandes">
+                        <thead>
+                            <tr>
+                                <th>N°</th>
+                                <th>Client &amp; Contact</th>
+                                <th>Produits</th>
+                                <th>Total</th>
+                                <th>Paiement</th>
+                                <th>Statut</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for c in commandes %}
+                            <tr class="data-row"
+                                data-search="#{{ c.id }} {{ c.nom_client|lower }} {{ c.telephone|lower }} {{ c.adresse|lower }}"
+                                data-statut="{{ c.statut }}">
+                                <td><strong>#{{ c.id }}</strong></td>
+                                <td>
+                                    <div style="font-weight:700;">{{ c.nom_client }}</div>
+                                    <div class="product-meta">{{ c.telephone }}</div>
+                                    <div class="product-meta">{{ c.adresse }}</div>
+                                </td>
+                                <td>
+                                    <details class="order-details">
+                                        <summary>Voir détails ▾</summary>
+                                        {% for article in c.produits|json_list %}
+                                        <div class="order-item">
+                                            <strong>{{ article.nom }}</strong><br>
+                                            Qté : {{ article.quantite }} · {{ "%.0f"|format(article.prix or 0) }} F<br>
+                                            {% if article.taille %}Taille : <strong>{{ article.taille }}</strong><br>{% endif %}
+                                            {% if article.couleur %}Couleur : <strong>{{ article.couleur }}</strong><br>{% endif %}
+                                            Sous-total : <strong>{{ "%.0f"|format(article.sous_total or 0) }} F</strong>
+                                        </div>
+                                        {% else %}
+                                        <p class="product-meta">Aucun détail disponible.</p>
+                                        {% endfor %}
+                                    </details>
+                                </td>
+                                <td class="price-cell">{{ "{:,.0f}".format(c.total).replace(",", " ") }} F</td>
+                                <td>
+                                    <div style="margin-bottom:5px;">
+                                        <span class="pill pill-blue">{{ c.moyen_paiement or 'Wave' }}</span>
+                                        {% if c.statut_paiement == 'Payé' %}
+                                            <span class="pill pill-green">Payé</span>
+                                        {% elif c.statut_paiement == 'Refusé' %}
+                                            <span class="pill pill-red">Refusé</span>
+                                        {% else %}
+                                            <span class="pill pill-amber">En attente</span>
+                                        {% endif %}
+                                    </div>
+                                    <form class="compact-form" action="/modifier-paiement/{{ c.id }}" method="POST">
+                                        <select name="statut_paiement">
+                                            {% for sp in ['En attente', 'Payé', 'Refusé'] %}
+                                            <option value="{{ sp }}" {% if (c.statut_paiement or 'En attente') == sp %}selected{% endif %}>{{ sp }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <button type="submit" class="btn btn-outline btn-sm">OK</button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <div style="margin-bottom:5px;">
+                                        {% if c.statut == 'Livrée' %}
+                                            <span class="pill pill-green">{{ c.statut }}</span>
+                                        {% elif c.statut in ('Confirmée', 'En préparation') %}
+                                            <span class="pill pill-blue">{{ c.statut }}</span>
+                                        {% elif c.statut == 'Annulée' %}
+                                            <span class="pill pill-red">{{ c.statut }}</span>
+                                        {% else %}
+                                            <span class="pill pill-amber">{{ c.statut }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <form class="compact-form" action="/modifier-statut-commande/{{ c.id }}" method="POST">
+                                        <select name="statut">
+                                            {% for s in ['En attente', 'Confirmée', 'En préparation', 'Livrée', 'Annulée'] %}
+                                            <option value="{{ s }}" {% if c.statut == s %}selected{% endif %}>{{ s }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <button type="submit" class="btn btn-sm">OK</button>
+                                    </form>
+                                </td>
+                                <td class="product-meta" style="white-space:nowrap;">{{ c.date_commande }}</td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="7" class="empty-cell">Aucune commande reçue pour le moment.</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-                        <button type="submit">OK</button>
-                    </form>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="8">Aucune commande reçue.</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-    </div>
-</div>
+            <!-- CLIENTS -->
+            <section id="clients" class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Gestion des <span>clients</span></h2>
+                        <p class="card-subtitle">{{ clients|length }} client(s) regroupés par numéro de téléphone</p>
+                    </div>
+                    <div class="card-tools">
+                        <input type="search" class="search-input" placeholder="Rechercher un client..." oninput="filtrerTable('table-clients', this.value)">
+                    </div>
+                </div>
 
-<!-- GESTION DES CLIENTS -->
+                <div class="table-container">
+                    <table id="table-clients">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Téléphone</th>
+                                <th>Adresse</th>
+                                <th>Commandes</th>
+                                <th>Total achats</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for client in clients %}
+                            <tr class="data-row" data-search="{{ client.nom_client|lower }} {{ client.telephone|lower }} {{ client.adresse|lower }}">
+                                <td><strong>{{ client.nom_client }}</strong></td>
+                                <td>{{ client.telephone }}</td>
+                                <td class="product-meta">{{ client.adresse }}</td>
+                                <td><span class="pill pill-gold">{{ client.nombre_commandes }} cmd</span></td>
+                                <td class="price-cell">{{ "{:,.0f}".format(client.total_achats or 0).replace(",", " ") }} F</td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="empty-cell">Aucun client enregistré.</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-<div class="card">
-    <h2>GESTION DES <span>CLIENTS</span></h2>
+            <!-- ALERTES DE STOCK -->
+            <section id="stocks" class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Alertes de <span>stock</span></h2>
+                        <p class="card-subtitle">Articles ayant 5 unités restantes ou moins</p>
+                    </div>
+                    <a class="btn btn-gold" href="/stocks">Voir tous les stocks</a>
+                </div>
 
-    <div class="table-container">
-    <table>
-        <thead>
-            <tr>
-                <th>Client</th>
-                <th>Téléphone</th>
-                <th>Adresse</th>
-                <th>Commandes</th>
-                <th>Total achats</th>
-            </tr>
-        </thead>
-
-        <tbody>
-        {% for client in clients %}
-            <tr>
-                <td>{{ client.nom_client }}</td>
-                <td>{{ client.telephone }}</td>
-                <td>{{ client.adresse }}</td>
-                <td>{{ client.nombre_commandes }}</td>
-                <td>
-                    {{ "%.0f"|format(client.total_achats or 0) }} F
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="5">Aucun client.</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-    </div>
-</div>
-
-<!-- ALERTES DE STOCK -->
-
-<div class="card">
-    <h2>ALERTES DE <span>STOCK</span></h2>
-
-    {% for p in stock_faible %}
-        <div class="message">
-            ⚠️ {{ p.nom }} :
-            <strong class="low-stock">
-                {{ p.quantite }} article(s) restant(s)
-            </strong>
-        </div>
-    {% else %}
-        <p>Aucune alerte de stock.</p>
-    {% endfor %}
-
-    <a class="btn gold" href="/stocks">
-        VOIR TOUS LES STOCKS
-    </a>
-</div>
-
-<!-- GESTION DES AVIS CLIENTS -->
-
-<div class="card">
-    <h2>GESTION DES <span>AVIS CLIENTS</span></h2>
-
-    <p class="chart-description">
-        Publie les avis que tu souhaites afficher dans la boutique.
-        Tu peux aussi masquer ou supprimer un avis.
-    </p>
-
-    <div class="table-container">
-    <table>
-        <thead>
-            <tr>
-                <th>Client</th>
-                <th>Produit</th>
-                <th>Note</th>
-                <th>Commentaire</th>
-                <th>Date</th>
-                <th>Statut</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-
-        <tbody>
-        {% for a in avis %}
-            <tr>
-                <td>
-                    <strong>{{ a.nom_client }}</strong>
-                </td>
-
-                <td>
-                    {{ a.nom_produit or "Avis général" }}
-                </td>
-
-                <td>
-                    <div class="review-stars"
-                         title="{{ a.note }} étoiles sur 5">
-                        {% for etoile in range(1, 6) %}
-                            {% if etoile <= (a.note or 0) %}
-                                ★
+                {% if stock_faible %}
+                    <div class="stock-list">
+                    {% for p in stock_faible %}
+                        <div class="stock-alert-row">
+                            <span class="stock-alert-name">⚠️ {{ p.nom }}</span>
+                            {% if p.quantite == 0 %}
+                                <span class="pill pill-red">Rupture (0)</span>
                             {% else %}
-                                ☆
+                                <span class="pill pill-amber">{{ p.quantite }} restant(s)</span>
                             {% endif %}
+                        </div>
+                    {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="stock-ok">✓ Tous les produits disposent d'un stock confortable.</div>
+                {% endif %}
+            </section>
+
+            <!-- AVIS CLIENTS -->
+            <section id="avis" class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Gestion des <span>avis clients</span></h2>
+                        <p class="card-subtitle">Publie, masque, remets en attente ou supprime les avis produits</p>
+                    </div>
+                    <div class="filter-pills" id="filtre-statut-avis">
+                        <button type="button" class="filter-pill active" data-statut="" onclick="choisirFiltreAvis(this)">Tous ({{ avis|length }})</button>
+                        <button type="button" class="filter-pill" data-statut="pending" onclick="choisirFiltreAvis(this)">En attente</button>
+                        <button type="button" class="filter-pill" data-statut="published" onclick="choisirFiltreAvis(this)">Publiés</button>
+                        <button type="button" class="filter-pill" data-statut="hidden" onclick="choisirFiltreAvis(this)">Masqués</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="table-avis">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Produit</th>
+                                <th>Note</th>
+                                <th>Commentaire</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for a in avis %}
+                            {% set statut_avis = (a.statut or "En attente")|lower %}
+                            {% if statut_avis in ["publie", "publié", "publiee", "publiée", "approved"] %}
+                                {% set cle_statut = "published" %}
+                            {% elif statut_avis in ["masque", "masqué", "masquee", "masquée", "hidden"] %}
+                                {% set cle_statut = "hidden" %}
+                            {% elif statut_avis in ["refuse", "refusé", "refusée", "rejected"] %}
+                                {% set cle_statut = "refused" %}
+                            {% else %}
+                                {% set cle_statut = "pending" %}
+                            {% endif %}
+                            <tr class="data-row" data-statut-avis="{{ cle_statut }}">
+                                <td>
+                                    <strong>{{ a.nom_client }}</strong>
+                                    <div class="product-meta">{{ a.date_avis or "Date N/A" }}</div>
+                                </td>
+                                <td><span class="pill pill-gold">{{ a.nom_produit or "Avis général" }}</span></td>
+                                <td>
+                                    <div class="review-stars" title="{{ a.note }} étoiles sur 5">
+                                        {% for etoile in range(1, 6) %}{% if etoile <= (a.note or 0) %}★{% else %}☆{% endif %}{% endfor %}
+                                    </div>
+                                    <div class="product-meta">{{ a.note or 0 }}/5</div>
+                                </td>
+                                <td>
+                                    <div class="review-comment">{{ a.commentaire }}</div>
+                                </td>
+                                <td>
+                                    {% if cle_statut == "published" %}
+                                        <span class="pill pill-green">Publié</span>
+                                    {% elif cle_statut == "hidden" %}
+                                        <span class="pill pill-gray">Masqué</span>
+                                    {% elif cle_statut == "refused" %}
+                                        <span class="pill pill-red">Refusé</span>
+                                    {% else %}
+                                        <span class="pill pill-amber">En attente</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="review-actions-grid">
+                                        <form action="/modifier-avis/{{ a.id }}" method="POST">
+                                            <input type="hidden" name="statut" value="Publie">
+                                            <button class="btn btn-success" type="submit">Publier</button>
+                                        </form>
+                                        <form action="/modifier-avis/{{ a.id }}" method="POST">
+                                            <input type="hidden" name="statut" value="Masque">
+                                            <button class="btn btn-gray" type="submit">Masquer</button>
+                                        </form>
+                                        <form action="/modifier-avis/{{ a.id }}" method="POST">
+                                            <input type="hidden" name="statut" value="En attente">
+                                            <button class="btn btn-blue" type="submit">Attente</button>
+                                        </form>
+                                        <form action="/supprimer-avis/{{ a.id }}" method="POST"
+                                              onsubmit="return confirm('Attention : supprimer définitivement cet avis ? Cette action est irréversible.')">
+                                            <button class="btn btn-danger" type="submit">Suppr.</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="empty-cell">Aucun avis client pour le moment.</td>
+                            </tr>
                         {% endfor %}
-                    </div>
-                    <small>{{ a.note or 0 }}/5</small>
-                </td>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-                <td>
-                    <div class="review-comment">
-                        {{ a.commentaire }}
-                    </div>
-                </td>
+        </main>
 
-                <td>
-                    <div class="review-date">
-                        {{ a.date_avis or "Date non disponible" }}
-                    </div>
-                </td>
-
-                <td>
-                    {% set statut_avis = (a.statut or "En attente")|lower %}
-
-                    {% if statut_avis in ["publie", "publié", "publiee", "publiée", "approved"] %}
-                        <span class="review-status status-published">
-                            PUBLIÉ
-                        </span>
-                    {% elif statut_avis in ["masque", "masqué", "masquee", "masquée", "hidden"] %}
-                        <span class="review-status status-hidden">
-                            MASQUÉ
-                        </span>
-                    {% elif statut_avis in ["refuse", "refusé", "refusée", "rejected"] %}
-                        <span class="review-status status-refused">
-                            REFUSÉ
-                        </span>
-                    {% else %}
-                        <span class="review-status status-pending">
-                            EN ATTENTE
-                        </span>
-                    {% endif %}
-                </td>
-
-                <td class="review-actions">
-
-                    <!-- PUBLIER -->
-
-                    <form action="/modifier-avis/{{ a.id }}"
-                          method="POST">
-                        <input type="hidden"
-                               name="statut"
-                               value="Publie">
-
-                        <button class="success" type="submit">
-                            ★ PUBLIER
-                        </button>
-                    </form>
-
-                    <!-- MASQUER -->
-
-                    <form action="/modifier-avis/{{ a.id }}"
-                          method="POST">
-                        <input type="hidden"
-                               name="statut"
-                               value="Masque">
-
-                        <button class="gray" type="submit">
-                            MASQUER
-                        </button>
-                    </form>
-
-                    <!-- REMETTRE EN ATTENTE -->
-
-                    <form action="/modifier-avis/{{ a.id }}"
-                          method="POST">
-                        <input type="hidden"
-                               name="statut"
-                               value="En attente">
-
-                        <button class="blue" type="submit">
-                            EN ATTENTE
-                        </button>
-                    </form>
-
-                    <!-- SUPPRIMER DEFINITIVEMENT -->
-
-                    <form class="review-delete"
-                          action="/supprimer-avis/{{ a.id }}"
-                          method="POST"
-                          onsubmit="return confirm('Attention : supprimer définitivement cet avis ? Cette action est irréversible.')">
-
-                        <button class="danger" type="submit">
-                            SUPPRIMER
-                        </button>
-                    </form>
-
-                </td>
-            </tr>
-
-        {% else %}
-            <tr>
-                <td colspan="7" class="empty-message">
-                    Aucun avis client pour le moment.
-                </td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+        <footer>
+            <strong>RIO STORE</strong>
+            <span>Administration de la boutique · © 2026 Tous droits réservés</span>
+        </footer>
     </div>
 </div>
-
-</main>
-
-<footer>
-    <strong>RIO STORE</strong>
-    <p>Administration de la boutique</p>
-    <p>© 2026 - Tous droits réservés</p>
-</footer>
-
-<div class="rainbow"></div>
-
-<!-- SCRIPT DU GRAPHIQUE -->
 
 <script>
+"use strict";
+
+/* SIDEBAR MOBILE */
+function ouvrirSidebar() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("sidebar-backdrop").classList.add("active");
+}
+
+function fermerSidebar() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("sidebar-backdrop").classList.remove("active");
+}
+
+/* ÉDITION PRODUIT EN PLEINE LARGEUR */
+function basculerEdition(produitId) {
+    const row = document.getElementById("edit-row-" + produitId);
+    if (!row) return;
+    const vaOuvrir = row.classList.contains("hidden");
+    document.querySelectorAll(".edit-panel-row").forEach(r => r.classList.add("hidden"));
+    if (vaOuvrir) {
+        row.classList.remove("hidden");
+        row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+}
+
+/* RECHERCHE DANS LES TABLEAUX */
+function filtrerTable(tableId, terme) {
+    const q = String(terme || "").trim().toLowerCase();
+    const rows = document.querySelectorAll("#" + tableId + " tbody tr.data-row");
+    rows.forEach(row => {
+        const hay = (row.dataset.search || row.textContent || "").toLowerCase();
+        const visible = !q || hay.includes(q);
+        row.classList.toggle("hidden", !visible);
+
+        // Si une ligne produit est cachée, refermer son panneau d'édition
+        if (!visible && tableId === "table-produits") {
+            const next = row.nextElementSibling;
+            if (next && next.classList.contains("edit-panel-row")) {
+                next.classList.add("hidden");
+            }
+        }
+    });
+}
+
+/* FILTRES COMMANDES */
+let filtreStatutCommande = "";
+
+function choisirFiltreCommande(btn) {
+    document.querySelectorAll("#filtre-statut-commandes .filter-pill")
+        .forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    filtreStatutCommande = btn.dataset.statut || "";
+    filtrerCommandes();
+}
+
+function filtrerCommandes() {
+    const input = document.querySelector("#commandes .search-input");
+    const q = input ? input.value.trim().toLowerCase() : "";
+    document.querySelectorAll("#table-commandes tbody tr.data-row").forEach(row => {
+        const matchTexte = !q || (row.dataset.search || "").includes(q);
+        const matchStatut = !filtreStatutCommande || row.dataset.statut === filtreStatutCommande;
+        row.classList.toggle("hidden", !(matchTexte && matchStatut));
+    });
+}
+
+/* FILTRES AVIS */
+function choisirFiltreAvis(btn) {
+    document.querySelectorAll("#filtre-statut-avis .filter-pill")
+        .forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const statut = btn.dataset.statut || "";
+    document.querySelectorAll("#table-avis tbody tr.data-row").forEach(row => {
+        const match = !statut || row.dataset.statutAvis === statut;
+        row.classList.toggle("hidden", !match);
+    });
+}
+
+/* SURBRILLANCE DU LIEN ACTIF AU SCROLL */
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".sidebar-nav .nav-link");
+
+if ("IntersectionObserver" in window && sections.length > 0) {
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.id;
+                navLinks.forEach(link => {
+                    link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+                });
+            }
+        });
+    }, { rootMargin: "-25% 0px -65% 0px" });
+
+    sections.forEach(sec => observer.observe(sec));
+}
+
+/* GRAPHIQUE CHIFFRE D'AFFAIRES */
 const labelsChiffreAffaires = {{ graphique_labels | tojson }};
 const valeursChiffreAffaires = {{ graphique_ventes | tojson }};
 
-const contexteGraphique = document
-    .getElementById("graphiqueChiffreAffaires")
-    .getContext("2d");
+const canvasGraphique = document.getElementById("graphiqueChiffreAffaires");
+if (canvasGraphique && typeof Chart !== "undefined") {
+    const ctx = canvasGraphique.getContext("2d");
+    const gradient = ctx.createLinearGradient(0, 0, 0, 320);
+    gradient.addColorStop(0, "rgba(214, 173, 96, 0.34)");
+    gradient.addColorStop(1, "rgba(214, 173, 96, 0.01)");
 
-new Chart(contexteGraphique, {
-    type: "line",
-
-    data: {
-        labels: labelsChiffreAffaires,
-
-        datasets: [{
-            label: "Chiffre d'affaires",
-            data: valeursChiffreAffaires,
-            borderColor: "#d6ad60",
-            backgroundColor: "rgba(214, 173, 96, 0.15)",
-            borderWidth: 3,
-            fill: true,
-            tension: 0.4,
-            pointRadius: 5,
-            pointHoverRadius: 8,
-            pointBackgroundColor: "#171717",
-            pointBorderColor: "#d6ad60",
-            pointBorderWidth: 2
-        }]
-    },
-
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-
-        interaction: {
-            intersect: false,
-            mode: "index"
+    new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: labelsChiffreAffaires,
+            datasets: [{
+                label: "Chiffre d'affaires",
+                data: valeursChiffreAffaires,
+                borderColor: "#c5983e",
+                backgroundColor: gradient,
+                borderWidth: 2.8,
+                fill: true,
+                tension: 0.38,
+                pointRadius: 4,
+                pointHoverRadius: 7,
+                pointBackgroundColor: "#111111",
+                pointBorderColor: "#d6ad60",
+                pointBorderWidth: 2
+            }]
         },
-
-        plugins: {
-            legend: {
-                display: true,
-                position: "top"
-            },
-
-            tooltip: {
-                callbacks: {
-                    label: function(context) {
-                        return " Chiffre d'affaires : " +
-                            new Intl.NumberFormat("fr-FR").format(
-                                context.parsed.y || 0
-                            ) + " FCFA";
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { intersect: false, mode: "index" },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: "#111111",
+                    titleColor: "#d6ad60",
+                    bodyColor: "#ffffff",
+                    padding: 12,
+                    cornerRadius: 8,
+                    displayColors: false,
+                    callbacks: {
+                        label: function(context) {
+                            return new Intl.NumberFormat("fr-FR")
+                                .format(context.parsed.y || 0) + " FCFA";
+                        }
                     }
                 }
-            }
-        },
-
-        scales: {
-            y: {
-                beginAtZero: true,
-
-                ticks: {
-                    callback: function(value) {
-                        return new Intl.NumberFormat("fr-FR")
-                            .format(value) + " F";
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: "#f0ece3" },
+                    border: { display: false },
+                    ticks: {
+                        color: "#6f6c64",
+                        font: { family: "Montserrat", size: 11 },
+                        callback: function(value) {
+                            return new Intl.NumberFormat("fr-FR").format(value) + " F";
+                        }
                     }
                 },
-
-                title: {
-                    display: true,
-                    text: "Montant en FCFA"
-                }
-            },
-
-            x: {
-                title: {
-                    display: true,
-                    text: "Jours"
+                x: {
+                    grid: { display: false },
+                    border: { color: "#e9e4d9" },
+                    ticks: {
+                        color: "#6f6c64",
+                        font: { family: "Montserrat", size: 11, weight: "600" }
+                    }
                 }
             }
         }
-    }
-});
+    });
+}
 </script>
-
 </body>
 </html>

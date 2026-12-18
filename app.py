@@ -482,6 +482,51 @@ def accueil():
 
         avis_par_produit.setdefault(produit_id, []).append(avis_item)
 
+    meilleures_ventes_ids = {p["id"] for p in meilleures_ventes}
+    catalogue_produits = {}
+    for p in produits:
+        prix_final = float(calculer_prix(p))
+        prix_orig = float(p["prix"])
+        promo_val = float(p["promotion"] or 0)
+        promo_active = promo_val > 0 and prix_final < prix_orig
+
+        galerie = []
+        if p["image"]:
+            galerie.append(p["image"])
+        for photo in lire_options(p["images"]):
+            if photo and photo not in galerie and len(galerie) < 3:
+                galerie.append(photo)
+
+        avis_liste = [
+            {
+                "nom_client": a["nom_client"] or "Client",
+                "note": max(1, min(5, int(a["note"] or 5))),
+                "commentaire": a["commentaire"] or "",
+                "date_avis": a["date_avis"] or ""
+            }
+            for a in avis_par_produit.get(p["id"], [])
+        ]
+
+        catalogue_produits[str(p["id"])] = {
+            "id": p["id"],
+            "nom": p["nom"] or "",
+            "categorie": p["categorie"] or "",
+            "description": p["description"] or "",
+            "prix": prix_orig,
+            "prix_final": prix_final,
+            "promotion": int(promo_val) if promo_val == int(promo_val) else promo_val,
+            "promo_active": promo_active,
+            "quantite": int(p["quantite"] or 0),
+            "top_vente": p["id"] in meilleures_ventes_ids and int(p["ventes"] or 0) > 0,
+            "tailles": lire_options(p["tailles"]),
+            "couleurs": lire_options(p["couleurs"]),
+            "image": p["image"] or "",
+            "images": galerie,
+            "images_360": lire_options(p["images_360"]),
+            "video": p["video"] or "",
+            "avis": avis_liste
+        }
+
     db.close()
 
     return render_template(
@@ -491,6 +536,7 @@ def accueil():
         meilleures_ventes=meilleures_ventes,
         avis=avis,
         avis_par_produit=avis_par_produit,
+        catalogue_produits=catalogue_produits,
         numero_whatsapp=NUMERO_WHATSAPP,
         numero_paiement=NUMERO_PAIEMENT,
         moyens_paiement=MOYENS_PAIEMENT,
